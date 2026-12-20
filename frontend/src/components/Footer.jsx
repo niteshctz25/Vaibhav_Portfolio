@@ -4,14 +4,14 @@ import { personalInfo } from '../data/mock';
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   return (
-    <footer className="surface-silver border-t border-[#DCE1E8]">
+    <footer className="bg-[#111215] text-white border-t border-white/10">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="py-10 sm:py-12 grid md:grid-cols-3 gap-8 items-center">
           <div>
-            <a href="#hero" className="font-heading text-xl font-semibold text-[#111827]">
+            <a href="#hero" className="font-heading text-xl font-semibold text-white">
               Vaibhav Singh
             </a>
-            <p className="font-body text-sm mt-2 leading-relaxed text-[#4B5563]">
+            <p className="font-body text-sm mt-2 leading-relaxed text-[#9CA3AF]">
               B.Sc. Agriculture graduate &amp; MBA in Agribusiness candidate focused on sustainable
               farming and rural development.
             </p>
@@ -23,7 +23,7 @@ const Footer = () => {
                 <a
                   key={link}
                   href={`#${link.toLowerCase()}`}
-                  className="font-body text-sm text-[#4B5563] hover:text-[#1E3A5F] transition-colors"
+                  className="font-body text-sm text-[#9CA3AF] hover:text-white transition-colors"
                 >
                   {link}
                 </a>
@@ -37,7 +37,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="w-9 h-9 rounded-lg bg-white border border-[#DCE1E8] flex items-center justify-center text-[#4B5563] hover:text-[#1E3A5F] hover:border-[#1E3A5F] transition-colors"
+              className="w-9 h-9 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center text-[#C5CAD2] hover:bg-white hover:text-[#111215] transition-colors"
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -50,7 +50,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="w-9 h-9 rounded-lg bg-white border border-[#DCE1E8] flex items-center justify-center text-[#4B5563] hover:text-[#1E3A5F] hover:border-[#1E3A5F] transition-colors"
+              className="w-9 h-9 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center text-[#C5CAD2] hover:bg-white hover:text-[#111215] transition-colors"
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -61,7 +61,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="py-5 border-t border-[#DCE1E8] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-body text-[#64748B]">
+        <div className="py-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-body text-[#878D99]">
           <p>&copy; {currentYear} Vaibhav Singh. All rights reserved.</p>
           <p>Lucknow, India</p>
         </div>

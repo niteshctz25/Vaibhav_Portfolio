@@ -21,7 +21,7 @@ const Header = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 12);
       const sectionIds = navLinks.map((link) => link.href.slice(1));
-      const scrollPosition = window.scrollY + 140;
+      const scrollPosition = window.scrollY + 150;
       let current = '#hero';
 
       for (const id of sectionIds) {
@@ -57,7 +57,7 @@ const Header = () => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        scrolled ? 'nav-light-scrolled' : 'nav-light'
+        scrolled ? 'nav-mono-scrolled' : 'nav-mono'
       }`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
@@ -65,13 +65,10 @@ const Header = () => {
           <a
             href="#hero"
             onClick={(e) => handleNavClick(e, '#hero')}
-            className="flex items-center gap-2.5 text-[#111827]"
+            className="flex items-center gap-3 text-[#111215]"
             id="brand-logo"
           >
-            <span
-              className="w-8 h-8 rounded-lg flex items-center justify-center font-heading text-sm font-semibold text-white"
-              style={{ backgroundColor: '#1E3A5F' }}
-            >
+            <span className="w-8 h-8 rounded-full flex items-center justify-center font-heading text-xs font-semibold tracking-wider text-white bg-[#16181C] shadow-sm">
               VS
             </span>
             <span className="font-heading text-lg font-semibold tracking-tight">
@@ -87,10 +84,10 @@ const Header = () => {
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="px-3 py-1.5 rounded-lg font-body text-sm font-medium transition-colors duration-150"
+                  className="px-3 py-1.5 rounded-md font-body text-sm font-medium transition-all duration-150"
                   style={{
-                    color: isActive ? '#1E3A5F' : '#4B5563',
-                    backgroundColor: isActive ? '#EEF3F9' : 'transparent'
+                    color: isActive ? '#111215' : '#5D626E',
+                    backgroundColor: isActive ? '#E4E7EC' : 'transparent'
                   }}
                 >
                   {link.label}
@@ -110,7 +107,7 @@ const Header = () => {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 -mr-2 rounded-lg text-[#111827] hover:bg-[#E9EDF2] transition-colors"
+            className="lg:hidden p-2 -mr-2 rounded-lg text-[#16181C] hover:bg-[#E4E7EC] transition-colors"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             id="mobile-menu-toggle"
@@ -140,15 +137,15 @@ const Header = () => {
                     onClick={(e) => handleNavClick(e, link.href)}
                     className="block py-2.5 px-3 rounded-lg font-body text-sm font-medium transition-colors"
                     style={{
-                      color: isActive ? '#1E3A5F' : '#374151',
-                      backgroundColor: isActive ? '#EEF3F9' : 'transparent'
+                      color: isActive ? '#111215' : '#4B505C',
+                      backgroundColor: isActive ? '#E7E9EE' : 'transparent'
                     }}
                   >
                     {link.label}
                   </a>
                 );
               })}
-              <div className="pt-2 mt-1 border-t border-[#DCE1E8]">
+              <div className="pt-2 mt-1 border-t border-[#D6DAE0]">
                 <a
                   href="#contact"
                   onClick={(e) => handleNavClick(e, '#contact')}

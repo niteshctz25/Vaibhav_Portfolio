@@ -59,12 +59,12 @@ export const AnimatedCounter = ({ value, suffix = '', label }) => {
     <div ref={ref} className="text-center px-2">
       <p
         className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight"
-        style={{ color: '#1E3A5F' }}
+        style={{ color: '#111215' }}
       >
         {count}
-        <span style={{ color: '#8A5A18' }}>{suffix}</span>
+        <span style={{ color: '#5D626E' }}>{suffix}</span>
       </p>
-      <p className="font-body text-xs sm:text-sm mt-1.5" style={{ color: '#64748B' }}>
+      <p className="font-body text-xs sm:text-sm mt-1.5" style={{ color: '#5D626E' }}>
         {label}
       </p>
     </div>
