@@ -1,16 +1,23 @@
 # Vaibhav Singh — Portfolio
 
-A modern, responsive portfolio website built with React, Tailwind CSS, and Framer Motion.
+A clean, light-mode portfolio and overview dashboard built with React, Tailwind CSS, and Framer Motion.
 
 **Live:** [https://niteshctz25.github.io/Vaibhav_Portfolio](https://niteshctz25.github.io/Vaibhav_Portfolio)
 
-## Tech Stack
+## Adding Your Profile Photo
 
-- React 19
-- Tailwind CSS
-- Framer Motion
-- Radix UI
-- Lucide Icons
+Place your portrait photo at:
+
+```
+frontend/public/images/profile.jpg
+```
+
+If no `profile.jpg` is present yet, the hero card displays a clean fallback frame automatically with no broken image.
+
+## Education Featured
+
+- **Completed:** Bachelor of Science in Agriculture (B.Sc. Agriculture)
+- **Currently Pursuing:** Master of Business Administration (MBA) in Agribusiness
 
 ## Getting Started
 

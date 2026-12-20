@@ -1,15 +1,11 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Send, MapPin, CheckCircle } from 'lucide-react';
+import { Mail, Send, MapPin, CheckCircle2 } from 'lucide-react';
 import { personalInfo } from '../data/mock';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Label } from './ui/label';
 import { useToast } from '../hooks/use-toast';
-
-const FadeInView = ({ children, delay = 0, className = '' }) => (
-  <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-50px' }} transition={{ duration: 0.7, delay, ease: 'easeOut' }} className={className}>{children}</motion.div>
-);
+import { FadeInView } from './Animations';
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -19,109 +15,201 @@ const ContactSection = () => {
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       toast({ title: 'Please fill in all fields', variant: 'destructive' });
       return;
     }
     setLoading(true);
-    // Static: save to localStorage
     setTimeout(() => {
-      const messages = JSON.parse(localStorage.getItem('contact_messages') || '[]');
-      messages.push({ ...formData, date: new Date().toISOString() });
-      localStorage.setItem('contact_messages', JSON.stringify(messages));
+      try {
+        const messages = JSON.parse(localStorage.getItem('contact_messages') || '[]');
+        messages.push({ ...formData, date: new Date().toISOString() });
+        localStorage.setItem('contact_messages', JSON.stringify(messages));
+      } catch (err) {
+        // Ignore storage quota issues in private browsing
+      }
       setLoading(false);
       setSubmitted(true);
       setFormData({ name: '', email: '', message: '' });
-      toast({ title: 'Message sent successfully!', description: 'Thank you for reaching out. I will get back to you soon.' });
+      toast({
+        title: 'Message sent successfully!',
+        description: 'Thank you for reaching out. I will get back to you soon.'
+      });
       setTimeout(() => setSubmitted(false), 4000);
-    }, 800);
+    }, 500);
   };
 
   return (
-    <section id="contact" className="py-24 lg:py-32" style={{ backgroundColor: '#FEFCFF' }}>
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16">
-          <div>
+    <section id="contact" className="py-16 sm:py-20 lg:py-24 surface-paper">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-5">
             <FadeInView>
-              <span className="font-body text-xs font-semibold tracking-widest uppercase" style={{ color: '#8B5CF6' }}>Get in Touch</span>
-              <h2 className="font-heading text-3xl lg:text-4xl font-bold mt-3 leading-tight" style={{ color: '#1E1033' }}>
-                Let's Connect & <span className="gradient-text">Collaborate</span>
+              <p className="eyebrow mb-2">Contact</p>
+              <h2
+                className="font-heading font-semibold tracking-tight text-[#111827] leading-tight"
+                style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.35rem)' }}
+              >
+                Let&apos;s Connect &amp; Collaborate
               </h2>
-              <p className="font-body text-base mt-4 leading-relaxed" style={{ color: '#6B5F7B' }}>
-                Whether you want to discuss sustainable agriculture, community initiatives, or potential collaborations, I'd love to hear from you.
+              <p className="font-body text-sm sm:text-base mt-4 leading-relaxed text-[#4B5563]">
+                Whether you want to discuss sustainable agriculture, agribusiness opportunities, or
+                community initiatives, I&apos;d be glad to hear from you.
               </p>
-              <div className="w-12 h-1 rounded-full mt-6" style={{ background: 'linear-gradient(90deg, #8B5CF6, #06B6D4)' }} />
-            </FadeInView>
-            <FadeInView delay={0.2}>
-              <div className="mt-10 space-y-5">
-                <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#F5F3FF' }}>
-                    <Mail size={20} style={{ color: '#8B5CF6' }} />
+
+              <div className="mt-8 space-y-4">
+                <div className="editorial-card rounded-xl p-4 flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 bg-[#EEF3F9] text-[#1E3A5F]">
+                    <Mail size={18} />
                   </div>
-                  <div>
-                    <p className="font-body text-xs uppercase tracking-wide" style={{ color: '#8B5CF6' }}>Email</p>
-                    <a href={`mailto:${personalInfo.email}`} className="font-body text-sm font-medium" style={{ color: '#1E1033' }}>{personalInfo.email}</a>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#64748B]">
+                      Email
+                    </p>
+                    <a
+                      href={`mailto:${personalInfo.email}`}
+                      className="font-body text-sm font-medium text-[#111827] hover:text-[#1E3A5F] transition-colors break-all"
+                    >
+                      {personalInfo.email}
+                    </a>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#F5F3FF' }}>
-                    <MapPin size={20} style={{ color: '#8B5CF6' }} />
+
+                <div className="editorial-card rounded-xl p-4 flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 bg-[#FAF4EA] text-[#8A5A18]">
+                    <MapPin size={18} />
                   </div>
                   <div>
-                    <p className="font-body text-xs uppercase tracking-wide" style={{ color: '#8B5CF6' }}>Location</p>
-                    <p className="font-body text-sm font-medium" style={{ color: '#1E1033' }}>Lucknow, India</p>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#64748B]">
+                      Location
+                    </p>
+                    <p className="font-body text-sm font-medium text-[#111827]">
+                      {personalInfo.location}
+                    </p>
                   </div>
                 </div>
               </div>
-            </FadeInView>
-            <FadeInView delay={0.3}>
-              <div className="mt-10">
-                <p className="font-body text-xs uppercase tracking-wider mb-4" style={{ color: '#8B5CF6' }}>Follow Me</p>
+
+              <div className="mt-8">
+                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#64748B] mb-3">
+                  Social Profiles
+                </p>
                 <div className="flex gap-3">
-                  <a href={personalInfo.social.instagram} target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md" style={{ backgroundColor: '#F5F3FF' }}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <a
+                    href={personalInfo.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    className="w-10 h-10 rounded-lg border border-[#DCE1E8] bg-white flex items-center justify-center text-[#374151] hover:text-[#1E3A5F] hover:border-[#1E3A5F] transition-colors"
+                  >
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                    </svg>
                   </a>
-                  <a href={personalInfo.social.linkedin} target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md" style={{ backgroundColor: '#F5F3FF' }}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                  <a
+                    href={personalInfo.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    className="w-10 h-10 rounded-lg border border-[#DCE1E8] bg-white flex items-center justify-center text-[#374151] hover:text-[#1E3A5F] hover:border-[#1E3A5F] transition-colors"
+                  >
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                      <rect x="2" y="9" width="4" height="12" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
                   </a>
                 </div>
               </div>
             </FadeInView>
           </div>
 
-          <FadeInView delay={0.15}>
-            <div className="p-8 lg:p-10 rounded-2xl shadow-sm" style={{ backgroundColor: '#FAF5FF', border: '1px solid #E9E4F0' }}>
-              {submitted ? (
-                <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center justify-center py-12 text-center">
-                  <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: '#F5F3FF' }}>
-                    <CheckCircle size={32} style={{ color: '#8B5CF6' }} />
+          <div className="lg:col-span-7">
+            <FadeInView delay={0.1}>
+              <div className="rounded-2xl p-6 sm:p-8 lg:p-9 bg-[#F5F7FA] border border-[#DCE1E8]">
+                {submitted ? (
+                  <div className="flex flex-col items-center justify-center py-12 text-center">
+                    <div className="w-14 h-14 rounded-full flex items-center justify-center mb-4 bg-[#EEF3F9] text-[#1E3A5F]">
+                      <CheckCircle2 size={28} />
+                    </div>
+                    <h3 className="font-heading text-xl font-semibold text-[#111827]">
+                      Message Sent
+                    </h3>
+                    <p className="font-body text-sm mt-2 text-[#4B5563]">
+                      Thank you for reaching out. I&apos;ll respond as soon as possible.
+                    </p>
                   </div>
-                  <h3 className="font-heading text-xl font-bold" style={{ color: '#1E1033' }}>Message Sent!</h3>
-                  <p className="font-body text-sm mt-2" style={{ color: '#6B5F7B' }}>Thank you for reaching out. I'll respond soon.</p>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div>
-                    <Label className="font-body text-sm font-medium mb-2 block" style={{ color: '#1E1033' }}>Name</Label>
-                    <Input name="name" placeholder="Your full name" value={formData.name} onChange={handleChange} className="font-body rounded-xl h-12 border" style={{ backgroundColor: '#FEFCFF', borderColor: '#E9E4F0', color: '#1E1033' }} />
-                  </div>
-                  <div>
-                    <Label className="font-body text-sm font-medium mb-2 block" style={{ color: '#1E1033' }}>Email</Label>
-                    <Input name="email" type="email" placeholder="your@email.com" value={formData.email} onChange={handleChange} className="font-body rounded-xl h-12 border" style={{ backgroundColor: '#FEFCFF', borderColor: '#E9E4F0', color: '#1E1033' }} />
-                  </div>
-                  <div>
-                    <Label className="font-body text-sm font-medium mb-2 block" style={{ color: '#1E1033' }}>Message</Label>
-                    <Textarea name="message" placeholder="Share your thoughts, ideas, or just say hello..." value={formData.message} onChange={handleChange} rows={5} className="font-body rounded-xl border resize-none" style={{ backgroundColor: '#FEFCFF', borderColor: '#E9E4F0', color: '#1E1033' }} />
-                  </div>
-                  <motion.button whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(139,92,246,0.3)' }} whileTap={{ scale: 0.98 }} type="submit" disabled={loading} className="w-full inline-flex items-center justify-center gap-2 h-12 rounded-full font-body text-sm font-semibold transition-all duration-300 disabled:opacity-60 text-white" style={{ background: 'linear-gradient(135deg, #8B5CF6, #06B6D4)' }}>
-                    {loading ? <span>Sending...</span> : (<><Send size={16} />Send Message</>)}
-                  </motion.button>
-                </form>
-              )}
-            </div>
-          </FadeInView>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <div>
+                        <Label htmlFor="contact-name" className="font-body text-sm font-medium mb-1.5 block text-[#111827]">
+                          Name
+                        </Label>
+                        <Input
+                          id="contact-name"
+                          name="name"
+                          placeholder="Your full name"
+                          value={formData.name}
+                          onChange={handleChange}
+                          className="font-body rounded-lg h-11 bg-white border-[#D1D8E2] text-[#111827] placeholder:text-[#94A3B8]"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="contact-email" className="font-body text-sm font-medium mb-1.5 block text-[#111827]">
+                          Email
+                        </Label>
+                        <Input
+                          id="contact-email"
+                          name="email"
+                          type="email"
+                          placeholder="you@example.com"
+                          value={formData.email}
+                          onChange={handleChange}
+                          className="font-body rounded-lg h-11 bg-white border-[#D1D8E2] text-[#111827] placeholder:text-[#94A3B8]"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label htmlFor="contact-message" className="font-body text-sm font-medium mb-1.5 block text-[#111827]">
+                        Message
+                      </Label>
+                      <Textarea
+                        id="contact-message"
+                        name="message"
+                        placeholder="Share your thoughts, ideas, or inquiry..."
+                        value={formData.message}
+                        onChange={handleChange}
+                        rows={5}
+                        className="font-body rounded-lg bg-white border-[#D1D8E2] text-[#111827] placeholder:text-[#94A3B8] resize-none"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      id="contact-submit-btn"
+                      className="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg font-body text-sm font-medium disabled:opacity-60"
+                    >
+                      {loading ? (
+                        <span>Sending...</span>
+                      ) : (
+                        <>
+                          <Send size={15} />
+                          Send Message
+                        </>
+                      )}
+                    </button>
+                  </form>
+                )}
+              </div>
+            </FadeInView>
+          </div>
         </div>
       </div>
     </section>

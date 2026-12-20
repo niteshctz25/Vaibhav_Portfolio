@@ -1,74 +1,173 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Sprout, FlaskConical, Bug, Droplets, Mountain, Microscope } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Sprout,
+  FlaskConical,
+  Bug,
+  Droplets,
+  Mountain,
+  Microscope,
+  Truck,
+  TrendingUp,
+  Landmark,
+  Briefcase,
+  Handshake,
+  Leaf
+} from 'lucide-react';
+import { skillTracks } from '../data/mock';
+import { FadeInView } from './Animations';
 
-const FadeInView = ({ children, delay = 0, className = '' }) => (
-  <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-50px' }} transition={{ duration: 0.7, delay, ease: 'easeOut' }} className={className}>{children}</motion.div>
-);
+const iconMap = {
+  Sprout,
+  FlaskConical,
+  Bug,
+  Droplets,
+  Mountain,
+  Microscope,
+  Truck,
+  TrendingUp,
+  Landmark,
+  Briefcase,
+  Handshake,
+  Leaf
+};
 
-const skills = [
-  { name: 'Crop Management', icon: Sprout, level: 92, description: 'Seasonal crop planning, rotation techniques, and yield optimization' },
-  { name: 'Soil Science', icon: Mountain, level: 88, description: 'Soil health analysis, nutrient management, and conservation practices' },
-  { name: 'Plant Pathology', icon: Bug, level: 85, description: 'Disease identification, prevention strategies, and organic remedies' },
-  { name: 'Irrigation Systems', icon: Droplets, level: 80, description: 'Modern irrigation methods, water conservation, and drip systems' },
-  { name: 'Agricultural Chemistry', icon: FlaskConical, level: 83, description: 'Fertilizer application, soil pH management, and organic amendments' },
-  { name: 'Research Methods', icon: Microscope, level: 78, description: 'Field trials, data collection, statistical analysis, and reporting' },
+const tabs = [
+  {
+    id: 'agriculture',
+    label: 'Agricultural Science',
+    subtitle: 'Field expertise from B.Sc. Agriculture'
+  },
+  {
+    id: 'agribusiness',
+    label: 'Agribusiness & Management',
+    subtitle: 'Strategic perspective from MBA in Agribusiness'
+  }
 ];
 
 const SkillsSection = () => {
+  const [activeTab, setActiveTab] = useState('agriculture');
+  const activeSkills = skillTracks[activeTab];
+
   return (
-    <section id="skills" className="py-24 lg:py-32 relative overflow-hidden" style={{ backgroundColor: '#FAF8FF' }}>
-      {/* Background decorations */}
-      <div className="absolute top-20 -right-20 w-96 h-96 rounded-full opacity-[0.07] blur-3xl" style={{ background: 'radial-gradient(circle, #8B5CF6, transparent)' }} />
-      <div className="absolute bottom-20 -left-20 w-80 h-80 rounded-full opacity-[0.05] blur-3xl" style={{ background: 'radial-gradient(circle, #06B6D4, transparent)' }} />
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
+    <section
+      id="skills"
+      className="py-16 sm:py-20 lg:py-24 surface-paper border-b border-[#DCE1E8] relative"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <FadeInView>
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="font-body text-xs font-semibold tracking-widest uppercase" style={{ color: '#8B5CF6' }}>Skills & Expertise</span>
-            <h2 className="font-heading text-3xl lg:text-4xl font-bold mt-3" style={{ color: '#1E1033' }}>
-              Agricultural <span className="gradient-text">Knowledge</span>
-            </h2>
-            <p className="font-body text-base mt-4" style={{ color: '#6B5F7B' }}>Four years of rigorous study and hands-on experience have equipped me with a diverse skill set in modern agriculture.</p>
-            <div className="w-12 h-1 rounded-full mt-6 mx-auto" style={{ background: 'linear-gradient(90deg, #8B5CF6, #06B6D4)' }} />
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+              <p className="eyebrow mb-2">Skills &amp; Expertise</p>
+              <h2
+                className="font-heading font-semibold tracking-tight text-[#111827] leading-tight"
+                style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.35rem)' }}
+              >
+                Science &amp; Management Capabilities
+              </h2>
+            </div>
+
+            <div
+              className="inline-flex flex-col sm:flex-row p-1 rounded-xl gap-1 border border-[#DCE1E8] bg-[#F1F3F6] w-full sm:w-auto"
+              role="tablist"
+              aria-label="Skill categories"
+            >
+              {tabs.map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveTab(tab.id)}
+                    id={`skills-tab-${tab.id}`}
+                    className="relative px-4 py-2 rounded-lg font-body text-sm font-medium transition-colors whitespace-nowrap"
+                    style={{ color: isActive ? '#FFFFFF' : '#374151' }}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="skills-active-tab"
+                        className="absolute inset-0 rounded-lg"
+                        style={{ backgroundColor: '#1E3A5F' }}
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </FadeInView>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {skills.map((skill, index) => {
-            const Icon = skill.icon;
-            return (
-              <FadeInView key={index} delay={index * 0.08}>
-                <motion.div
-                  whileHover={{ y: -8, boxShadow: '0 20px 40px rgba(139,92,246,0.1)' }}
-                  transition={{ duration: 0.3 }}
-                  className="group p-6 rounded-2xl relative overflow-hidden cursor-default"
-                  style={{ backgroundColor: '#FFFFFF', border: '1px solid #E9E4F0', boxShadow: '0 4px 20px rgba(139,92,246,0.04)' }}
-                >
-                  <div className="absolute top-0 right-0 w-32 h-32 rounded-full opacity-0 group-hover:opacity-[0.06] blur-2xl transition-opacity duration-500" style={{ background: '#8B5CF6' }} />
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #F5F3FF, #EDE9FE)' }}>
-                        <Icon size={24} style={{ color: '#8B5CF6' }} />
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.24 }}
+          >
+            <p className="font-mono text-xs uppercase tracking-[0.1em] mb-6 text-[#64748B]">
+              {tabs.find((t) => t.id === activeTab)?.subtitle}
+            </p>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {activeSkills.map((skill, index) => {
+                const Icon = iconMap[skill.icon] || Sprout;
+                return (
+                  <motion.div
+                    key={skill.name}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: index * 0.04 }}
+                    className="editorial-card rounded-xl p-6 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <div
+                          className="w-10 h-10 rounded-lg flex items-center justify-center"
+                          style={{
+                            backgroundColor: activeTab === 'agriculture' ? '#EEF3F9' : '#FAF4EA',
+                            color: activeTab === 'agriculture' ? '#1E3A5F' : '#8A5A18'
+                          }}
+                        >
+                          <Icon size={20} />
+                        </div>
+                        <span
+                          className="font-mono text-lg font-semibold"
+                          style={{ color: activeTab === 'agriculture' ? '#1E3A5F' : '#8A5A18' }}
+                        >
+                          {skill.level}%
+                        </span>
                       </div>
-                      <span className="font-mono text-2xl font-bold gradient-text">{skill.level}%</span>
+
+                      <h3 className="font-heading text-lg font-semibold mb-1.5 text-[#111827]">
+                        {skill.name}
+                      </h3>
+                      <p className="font-body text-sm leading-relaxed mb-5 text-[#4B5563]">
+                        {skill.description}
+                      </p>
                     </div>
-                    <h3 className="font-heading text-lg font-semibold mb-2" style={{ color: '#1E1033' }}>{skill.name}</h3>
-                    <p className="font-body text-sm leading-relaxed mb-4" style={{ color: '#8B7FA0' }}>{skill.description}</p>
-                    <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: '#F3EEFF' }}>
+
+                    <div className="w-full h-1.5 rounded-full overflow-hidden bg-[#E9EDF2]">
                       <motion.div
                         className="h-full rounded-full"
                         initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1.2, delay: index * 0.1, ease: 'easeOut' }}
-                        style={{ background: 'linear-gradient(90deg, #8B5CF6, #06B6D4)' }}
+                        animate={{ width: `${skill.level}%` }}
+                        transition={{ duration: 0.7, delay: index * 0.05, ease: 'easeOut' }}
+                        style={{
+                          backgroundColor: activeTab === 'agriculture' ? '#1E3A5F' : '#8A5A18'
+                        }}
                       />
                     </div>
-                  </div>
-                </motion.div>
-              </FadeInView>
-            );
-          })}
-        </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

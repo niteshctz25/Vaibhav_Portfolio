@@ -1,76 +1,154 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Award, ExternalLink } from 'lucide-react';
+import { Award, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { certificates } from '../data/mock';
-import { Card, CardContent } from './ui/card';
-import { Badge } from './ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog';
+import { FadeInView } from './Animations';
 
-const FadeInView = ({ children, delay = 0, className = '' }) => (
-  <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-50px' }} transition={{ duration: 0.7, delay, ease: 'easeOut' }} className={className}>{children}</motion.div>
-);
-
-const categoryColors = {
-  Agriculture: { bg: '#F5F3FF', text: '#8B5CF6' },
-  Leadership: { bg: '#FFF7ED', text: '#EA580C' },
-  Community: { bg: '#F0FDF4', text: '#16A34A' },
+const categoryStyles = {
+  Agriculture: { bg: '#EEF3F9', text: '#1E3A5F', border: '#D4DFEC' },
+  Leadership: { bg: '#FAF4EA', text: '#8A5A18', border: '#EFE1C9' },
+  Community: { bg: '#F1F5F9', text: '#334155', border: '#CBD5E1' }
 };
+
+const categories = ['All', 'Agriculture', 'Leadership', 'Community'];
 
 const CertificatesSection = () => {
   const [selectedCert, setSelectedCert] = useState(null);
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const filtered =
+    activeCategory === 'All'
+      ? certificates
+      : certificates.filter((c) => c.category === activeCategory);
+
   return (
-    <section id="certificates" className="py-24 lg:py-32" style={{ backgroundColor: '#FEFCFF' }}>
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
+    <section
+      id="certificates"
+      className="py-16 sm:py-20 lg:py-24 surface-silver border-b border-[#DCE1E8]"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <FadeInView>
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="font-body text-xs font-semibold tracking-widest uppercase" style={{ color: '#8B5CF6' }}>Achievements</span>
-            <h2 className="font-heading text-3xl lg:text-4xl font-bold mt-3" style={{ color: '#1E1033' }}>
-              Certificates & <span className="gradient-text">Recognitions</span>
-            </h2>
-            <div className="w-12 h-1 rounded-full mt-6 mx-auto" style={{ background: 'linear-gradient(90deg, #8B5CF6, #06B6D4)' }} />
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <p className="eyebrow mb-2">Achievements</p>
+              <h2
+                className="font-heading font-semibold tracking-tight text-[#111827] leading-tight"
+                style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.35rem)' }}
+              >
+                Certificates &amp; Recognitions
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter certificates">
+              {categories.map((cat) => {
+                const isActive = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveCategory(cat)}
+                    id={`cert-filter-${cat.toLowerCase()}`}
+                    className="px-3.5 py-1.5 rounded-lg font-body text-xs sm:text-sm font-medium border transition-colors"
+                    style={
+                      isActive
+                        ? { backgroundColor: '#1E3A5F', color: '#FFFFFF', borderColor: '#1E3A5F' }
+                        : { backgroundColor: '#FFFFFF', color: '#374151', borderColor: '#DCE1E8' }
+                    }
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </FadeInView>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {certificates.map((cert, index) => {
-            const colors = categoryColors[cert.category] || categoryColors.Agriculture;
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filtered.map((cert, index) => {
+            const style = categoryStyles[cert.category] || categoryStyles.Agriculture;
             return (
-              <FadeInView key={cert.id} delay={index * 0.08}>
-                <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.3 }}>
-                  <Card
-                    className="border cursor-pointer h-full group shadow-sm hover:shadow-md"
-                    style={{ backgroundColor: '#FEFCFF', borderColor: '#E9E4F0', transition: 'box-shadow 0.3s ease' }}
-                    onClick={() => setSelectedCert(cert)}
-                  >
-                    <CardContent className="p-6">
-                      <div className="w-full h-36 rounded-xl flex items-center justify-center mb-5 relative overflow-hidden" style={{ backgroundColor: colors.bg }}>
-                        <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"><ExternalLink size={16} style={{ color: colors.text }} /></div>
-                        <Award size={40} style={{ color: colors.text, opacity: 0.5 }} />
-                      </div>
-                      <Badge variant="secondary" className="mb-3 text-xs font-body font-medium rounded-full border-0" style={{ backgroundColor: colors.bg, color: colors.text }}>{cert.category}</Badge>
-                      <h3 className="font-heading text-base font-semibold mb-1 leading-snug" style={{ color: '#1E1033' }}>{cert.title}</h3>
-                      <p className="font-body text-sm" style={{ color: '#8B7FA0' }}>{cert.issuer} &bull; {cert.year}</p>
-                    </CardContent>
-                  </Card>
-                </motion.div>
+              <FadeInView key={cert.id} delay={index * 0.04}>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(cert)}
+                  className="editorial-card w-full text-left rounded-xl p-6 h-full flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <span
+                        className="inline-flex items-center font-mono text-[11px] uppercase tracking-[0.08em] px-2.5 py-1 rounded-md border font-medium"
+                        style={{
+                          backgroundColor: style.bg,
+                          color: style.text,
+                          borderColor: style.border
+                        }}
+                      >
+                        {cert.category}
+                      </span>
+                      <ArrowUpRight
+                        size={16}
+                        className="text-[#64748B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1E3A5F]"
+                      />
+                    </div>
+
+                    <h3 className="font-heading text-lg font-semibold text-[#111827] leading-snug mb-2">
+                      {cert.title}
+                    </h3>
+                    <p className="font-body text-sm text-[#4B5563] leading-relaxed">
+                      {cert.issuer}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-[#E9EDF2] flex items-center justify-between text-xs font-mono text-[#64748B]">
+                    <span className="inline-flex items-center gap-1.5 text-[#1E3A5F]">
+                      <CheckCircle2 size={13} />
+                      Credential
+                    </span>
+                    <span>{cert.year}</span>
+                  </div>
+                </button>
               </FadeInView>
             );
           })}
         </div>
       </div>
+
       <Dialog open={!!selectedCert} onOpenChange={() => setSelectedCert(null)}>
-        <DialogContent className="max-w-md border shadow-xl" style={{ backgroundColor: '#FEFCFF', borderColor: '#E9E4F0' }}>
+        <DialogContent className="max-w-md bg-white border border-[#DCE1E8] shadow-xl rounded-2xl">
           <DialogHeader>
-            <DialogTitle className="font-heading text-xl" style={{ color: '#1E1033' }}>{selectedCert?.title}</DialogTitle>
+            <DialogTitle className="font-heading text-xl text-[#111827]">
+              {selectedCert?.title}
+            </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
-            <div className="w-full h-48 rounded-xl flex items-center justify-center" style={{ backgroundColor: categoryColors[selectedCert?.category]?.bg || '#EFF6FF' }}>
-              <Award size={56} style={{ color: categoryColors[selectedCert?.category]?.text || '#2563EB', opacity: 0.4 }} />
+          <div className="space-y-4 pt-2">
+            <div
+              className="w-full h-36 rounded-xl flex items-center justify-center border"
+              style={{
+                backgroundColor: categoryStyles[selectedCert?.category]?.bg || '#EEF3F9',
+                borderColor: categoryStyles[selectedCert?.category]?.border || '#D4DFEC'
+              }}
+            >
+              <Award
+                size={48}
+                style={{ color: categoryStyles[selectedCert?.category]?.text || '#1E3A5F' }}
+              />
             </div>
-            <div>
-              <p className="font-body text-sm" style={{ color: '#4A3F5C' }}><span className="font-semibold" style={{ color: '#1E1033' }}>Issued by:</span> {selectedCert?.issuer}</p>
-              <p className="font-body text-sm mt-1" style={{ color: '#4A3F5C' }}><span className="font-semibold" style={{ color: '#1E1033' }}>Year:</span> {selectedCert?.year}</p>
-              <p className="font-body text-sm mt-1" style={{ color: '#4A3F5C' }}><span className="font-semibold" style={{ color: '#1E1033' }}>Category:</span> {selectedCert?.category}</p>
-            </div>
+            <dl className="space-y-2.5 text-sm font-body bg-[#F5F7FA] p-4 rounded-xl border border-[#DCE1E8]">
+              <div className="flex justify-between gap-4">
+                <dt className="text-[#64748B]">Issued by</dt>
+                <dd className="font-medium text-[#111827] text-right">{selectedCert?.issuer}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-[#64748B]">Year</dt>
+                <dd className="font-mono font-medium text-[#111827]">{selectedCert?.year}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-[#64748B]">Category</dt>
+                <dd className="font-medium text-[#111827]">{selectedCert?.category}</dd>
+              </div>
+            </dl>
           </div>
         </DialogContent>
       </Dialog>

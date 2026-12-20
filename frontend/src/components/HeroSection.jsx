@@ -1,179 +1,195 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowDown, FileText, Mail, Compass, Sparkles } from 'lucide-react';
-import { personalInfo } from '../data/mock';
-import { TypewriterText } from './Animations';
-
-const FloatingOrb = ({ className, delay = 0, size = 'w-72 h-72' }) => (
-  <motion.div
-    className={`absolute rounded-full blur-3xl ${size} ${className}`}
-    animate={{
-      y: [0, -30, 0],
-      x: [0, 15, 0],
-      scale: [1, 1.1, 1],
-    }}
-    transition={{ duration: 8, delay, repeat: Infinity, ease: 'easeInOut' }}
-  />
-);
+import React, { useState } from 'react';
+import {
+  ArrowRight,
+  GraduationCap,
+  Sprout,
+  Award,
+  MapPin,
+  FileText,
+  Mail,
+  BookOpen,
+  UserRound
+} from 'lucide-react';
+import { personalInfo, certificates } from '../data/mock';
 
 const HeroSection = () => {
+  const [imgError, setImgError] = useState(false);
+
   const scrollTo = (id) => {
     const el = document.querySelector(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const overviewStats = [
+    {
+      label: 'Current Degree',
+      value: 'MBA in Agribusiness',
+      meta: 'Currently Pursuing',
+      icon: GraduationCap,
+      accentBg: '#FAF4EA',
+      accentColor: '#8A5A18'
+    },
+    {
+      label: 'Completed Degree',
+      value: 'B.Sc. Agriculture',
+      meta: 'Bachelor of Science',
+      icon: Sprout,
+      accentBg: '#EEF3F9',
+      accentColor: '#1E3A5F'
+    },
+    {
+      label: 'Leadership',
+      value: 'Vice Head',
+      meta: 'Medha Org, Lucknow',
+      icon: Award,
+      accentBg: '#EEF3F9',
+      accentColor: '#1E3A5F'
+    },
+    {
+      label: 'Credentials',
+      value: `${certificates.length} Certificates`,
+      meta: '50+ Community Events',
+      icon: BookOpen,
+      accentBg: '#FAF4EA',
+      accentColor: '#8A5A18'
+    }
+  ];
+
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center relative overflow-hidden"
-      style={{ background: 'linear-gradient(135deg, #0F0B1E 0%, #1A1145 30%, #1E1033 60%, #0F172A 100%)' }}
+      className="pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 surface-silver border-b border-[#DCE1E8]"
     >
-      {/* Animated background orbs */}
-      <FloatingOrb className="top-10 right-10 opacity-[0.15]" size="w-96 h-96" style={{ background: 'radial-gradient(circle, #8B5CF6, transparent)' }} />
-      <FloatingOrb className="bottom-20 left-0 opacity-[0.1]" size="w-80 h-80" delay={2} style={{ background: 'radial-gradient(circle, #06B6D4, transparent)' }} />
-      <FloatingOrb className="top-1/2 left-1/3 opacity-[0.08]" size="w-64 h-64" delay={4} style={{ background: 'radial-gradient(circle, #F472B6, transparent)' }} />
-
-      {/* Grid pattern overlay */}
-      <div className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: 'linear-gradient(rgba(139,92,246,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.3) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-        }}
-      />
-
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 w-full pt-28 pb-16 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Avatar/Logo side */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: 'easeOut' }}
-            className="flex justify-center lg:justify-start order-1"
-          >
-            <div className="relative">
-              {/* Rotating gradient ring */}
-              <motion.div
-                className="absolute -inset-6 rounded-full"
-                style={{
-                  background: 'conic-gradient(from 0deg, #8B5CF6, #06B6D4, #F472B6, #8B5CF6)',
-                  padding: '2px',
-                }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-              >
-                <div className="w-full h-full rounded-full" style={{ background: '#1E1033' }} />
-              </motion.div>
-
-              <div
-                className="w-72 h-72 lg:w-80 lg:h-80 rounded-full flex items-center justify-center relative overflow-hidden"
-                style={{
-                  background: 'linear-gradient(135deg, rgba(139,92,246,0.15) 0%, rgba(6,182,212,0.1) 50%, rgba(244,114,182,0.1) 100%)',
-                  boxShadow: '0 0 80px rgba(139,92,246,0.2), inset 0 0 60px rgba(139,92,246,0.05)',
-                }}
-              >
-                <span className="font-heading text-7xl lg:text-8xl font-bold select-none gradient-text">
-                  VS
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        {/* Clean light silver home profile card */}
+        <div className="bg-white border border-[#DCE1E8] rounded-2xl p-6 sm:p-8 lg:p-10 shadow-sm">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-7 order-2 lg:order-1">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono uppercase tracking-[0.1em] mb-4 text-[#64748B]">
+                <span className="inline-flex items-center gap-1.5 text-[#1E3A5F] font-medium">
+                  <MapPin size={13} />
+                  {personalInfo.location}
                 </span>
-                <div
-                  className="absolute bottom-6 right-8 w-12 h-12 rounded-full flex items-center justify-center"
-                  style={{ background: 'linear-gradient(135deg, #8B5CF6, #06B6D4)' }}
-                >
-                  <span className="text-white text-sm font-body font-bold">Ag</span>
-                </div>
+                <span aria-hidden="true">&bull;</span>
+                <span>Agriculture &amp; Agribusiness</span>
               </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
-                className="absolute -bottom-4 -right-4 px-4 py-2 rounded-full shadow-lg glass-dark"
+              <h1
+                className="font-heading font-semibold tracking-tight text-[#111827] leading-[1.1] mb-3"
+                style={{ fontSize: 'clamp(2.25rem, 4.8vw, 3.6rem)' }}
               >
-                <span className="font-body text-xs font-semibold" style={{ color: '#C4B5FD' }}>
-                  <Sparkles size={12} className="inline mr-1" style={{ color: '#F472B6' }} />
-                  Final Year Student
-                </span>
-              </motion.div>
+                {personalInfo.name}
+              </h1>
+
+              <p className="font-body text-base sm:text-lg font-medium text-[#1E3A5F] mb-4">
+                {personalInfo.tagline}
+              </p>
+
+              <p className="font-body text-sm sm:text-base leading-relaxed text-[#374151] max-w-xl mb-7">
+                {personalInfo.intro} Serving as Vice Head of Medha Organization&apos;s Lucknow
+                Chapter while developing practical expertise across agronomy, rural outreach, and
+                agribusiness management.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => scrollTo('#education')}
+                  className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-body text-sm font-medium"
+                  id="hero-education-cta"
+                >
+                  View Education &amp; Profile
+                  <ArrowRight size={15} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollTo('#resume')}
+                  className="btn-secondary inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-body text-sm font-medium"
+                  id="hero-resume-cta"
+                >
+                  <FileText size={15} />
+                  Resume
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollTo('#contact')}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-body text-sm font-medium text-[#374151] hover:text-[#1E3A5F] hover:bg-[#EEF3F9] transition-colors"
+                  id="hero-contact-cta"
+                >
+                  <Mail size={15} />
+                  Contact
+                </button>
+              </div>
             </div>
-          </motion.div>
 
-          {/* Content */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="order-2 text-left"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6 glass-dark"
-            >
-              <motion.div
-                className="w-2 h-2 rounded-full"
-                style={{ backgroundColor: '#06B6D4' }}
-                animate={{ scale: [1, 1.4, 1], opacity: [0.5, 1, 0.5] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-              <span className="font-body text-xs font-medium tracking-wider uppercase" style={{ color: '#C4B5FD' }}>
-                Welcome to my world
-              </span>
-            </motion.div>
-
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">
-              <span className="text-white">{personalInfo.name.split(' ')[0]} </span>
-              <span className="gradient-text">{personalInfo.name.split(' ').slice(1).join(' ')}</span>
-            </h1>
-
-            <p className="font-body text-lg lg:text-xl font-medium mb-4" style={{ color: '#A78BFA' }}>
-              <TypewriterText
-                texts={['B.Sc. Agriculture Student', 'Youth Leader & Changemaker', 'Sustainable Farming Advocate', 'Community Development Champion']}
-                speed={70} deleteSpeed={35} pauseDuration={2500}
-              />
-            </p>
-
-            <p className="font-body text-base lg:text-lg leading-relaxed mb-8 max-w-lg" style={{ color: 'rgba(196,181,253,0.6)' }}>
-              {personalInfo.intro}. Dedicated to empowering farming communities and building a greener, more equitable future through knowledge and collaboration.
-            </p>
-
-            <div className="flex flex-wrap gap-3">
-              <motion.button
-                whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(139,92,246,0.4)' }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => scrollTo('#vision')}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-body text-sm font-medium transition-all duration-300 text-white"
-                style={{ background: 'linear-gradient(135deg, #8B5CF6, #06B6D4)' }}
-              >
-                <Compass size={16} /> My Vision
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => scrollTo('#resume')}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-body text-sm font-medium transition-all duration-300 gradient-border"
-                style={{ color: '#C4B5FD', background: 'transparent' }}
-              >
-                <FileText size={16} /> Resume
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => scrollTo('#contact')}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-body text-sm font-medium transition-all duration-300"
-                style={{ color: 'rgba(196,181,253,0.5)', border: '1px solid rgba(139,92,246,0.2)' }}
-              >
-                <Mail size={16} /> Contact
-              </motion.button>
+            {/* Dedicated personal portrait slot: replace public/images/profile.jpg */}
+            <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end">
+              <div className="w-full max-w-xs sm:max-w-sm rounded-2xl overflow-hidden border border-[#DCE1E8] bg-[#F5F7FA] shadow-sm">
+                <div className="aspect-[4/4.2] w-full relative overflow-hidden bg-gradient-to-br from-[#F4F6F9] to-[#E5EAF0]">
+                  {!imgError ? (
+                    <img
+                      src={`${process.env.PUBLIC_URL}/images/profile.jpg`}
+                      alt="Vaibhav Singh portrait"
+                      className="w-full h-full object-cover object-top"
+                      onError={() => setImgError(true)}
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                      <div className="w-20 h-20 rounded-full bg-white border border-[#D1D8E2] flex items-center justify-center shadow-sm mb-4">
+                        <UserRound size={36} className="text-[#64748B]" />
+                      </div>
+                      <p className="font-heading text-lg font-semibold text-[#111827]">
+                        Vaibhav Singh
+                      </p>
+                      <p className="font-body text-xs text-[#64748B] mt-1">
+                        Portrait Photo Ready
+                      </p>
+                      <span className="mt-3 px-2.5 py-1 rounded-md bg-white border border-[#DCE1E8] font-mono text-[10px] text-[#475569]">
+                        public/images/profile.jpg
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <div className="px-4 py-3 flex items-center justify-between text-xs font-body bg-white border-t border-[#DCE1E8]">
+                  <span className="text-[#374151] font-medium">B.Sc. Agri &middot; MBA</span>
+                  <span className="font-mono text-[#64748B]">Agribusiness</span>
+                </div>
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 0.6 }} className="flex justify-center mt-16 lg:mt-20">
-          <motion.button onClick={() => scrollTo('#about')} animate={{ y: [0, 8, 0] }} transition={{ duration: 2, repeat: Infinity }} className="flex flex-col items-center gap-2 opacity-40 hover:opacity-70 transition-opacity duration-300">
-            <span className="font-body text-xs tracking-wider" style={{ color: 'rgba(196,181,253,0.5)' }}>Scroll</span>
-            <ArrowDown size={16} style={{ color: 'rgba(196,181,253,0.5)' }} />
-          </motion.button>
-        </motion.div>
+        {/* Light silver overview dashboard strip */}
+        <div
+          className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          aria-label="Portfolio overview"
+        >
+          {overviewStats.map((stat) => {
+            const Icon = stat.icon;
+            return (
+              <div
+                key={stat.label}
+                className="editorial-card rounded-xl p-5 flex items-start gap-3.5"
+              >
+                <div
+                  className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                  style={{ backgroundColor: stat.accentBg, color: stat.accentColor }}
+                >
+                  <Icon size={19} />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#64748B]">
+                    {stat.label}
+                  </p>
+                  <p className="font-body text-sm sm:text-[15px] font-semibold text-[#111827] mt-0.5 leading-snug">
+                    {stat.value}
+                  </p>
+                  <p className="font-body text-xs text-[#64748B] mt-0.5">{stat.meta}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

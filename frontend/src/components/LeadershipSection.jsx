@@ -1,89 +1,123 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Award, Target, Users, Handshake, Sparkles, Heart, Shield, Globe } from 'lucide-react';
 import { leadership } from '../data/mock';
-import { Card, CardContent } from './ui/card';
-
-const FadeInView = ({ children, delay = 0, className = '' }) => (
-  <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-50px' }} transition={{ duration: 0.7, delay, ease: 'easeOut' }} className={className}>{children}</motion.div>
-);
+import { FadeInView } from './Animations';
 
 const responsibilityIcons = [Target, Users, Handshake, Award];
 const valueIcons = [Sparkles, Heart, Shield, Globe];
 
 const LeadershipSection = () => {
   return (
-    <section id="leadership" className="py-24 lg:py-32 relative" style={{ backgroundColor: '#FEFCFF' }}>
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
+    <section
+      id="leadership"
+      className="py-16 sm:py-20 lg:py-24 surface-silver border-b border-[#DCE1E8]"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <FadeInView>
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="font-body text-xs font-semibold tracking-widest uppercase" style={{ color: '#8B5CF6' }}>Leadership & Experience</span>
-            <h2 className="font-heading text-3xl lg:text-4xl font-bold mt-3" style={{ color: '#1E1033' }}>
-              Making an Impact Through <span className="gradient-text">Leadership</span>
-            </h2>
-            <div className="w-12 h-1 rounded-full mt-6 mx-auto" style={{ background: 'linear-gradient(90deg, #8B5CF6, #06B6D4)' }} />
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="eyebrow mb-2">Leadership &amp; Experience</p>
+              <h2
+                className="font-heading font-semibold tracking-tight text-[#111827] leading-tight"
+                style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.35rem)' }}
+              >
+                Community Leadership
+              </h2>
+            </div>
+            <p className="font-body text-sm text-[#4B5563] max-w-md leading-relaxed">
+              Leading youth empowerment and community outreach initiatives across Lucknow.
+            </p>
           </div>
         </FadeInView>
 
-        <FadeInView delay={0.1}>
-          <div className="rounded-3xl p-8 lg:p-12 mb-16 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #1E1033 0%, #2D1B4E 50%, #1A1145 100%)' }}>
-            <div className="absolute top-0 right-0 w-64 h-64 rounded-full opacity-[0.15] blur-3xl" style={{ background: 'radial-gradient(circle, #8B5CF6, transparent)' }} />
-            <div className="absolute bottom-0 left-10 w-48 h-48 rounded-full opacity-[0.1] blur-3xl" style={{ background: 'radial-gradient(circle, #06B6D4, transparent)' }} />
-            <div className="relative z-10">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(139,92,246,0.2)' }}>
-                  <Award size={20} style={{ color: '#C4B5FD' }} />
+        <FadeInView delay={0.06}>
+          <div className="bg-white border border-[#DCE1E8] rounded-2xl p-6 sm:p-8 lg:p-10 mb-8 shadow-sm">
+            <div className="grid lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-8">
+                <div className="inline-flex items-center gap-2 mb-4 px-2.5 py-1 rounded-md bg-[#EEF3F9] text-[#1E3A5F] font-mono text-[11px] uppercase tracking-[0.08em] font-medium">
+                  <Award size={13} />
+                  Current Role
                 </div>
-                <span className="font-body text-sm font-medium tracking-wide uppercase" style={{ color: '#C4B5FD' }}>Current Role</span>
+                <h3 className="font-heading text-2xl sm:text-3xl font-semibold text-[#111827]">
+                  {leadership.role} &mdash; {leadership.organization}
+                </h3>
+                <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#8A5A18] mt-1.5 mb-4">
+                  {leadership.chapter}
+                </p>
+                <p className="font-body text-sm sm:text-base leading-relaxed text-[#374151] max-w-2xl">
+                  {leadership.description}
+                </p>
               </div>
-              <h3 className="font-heading text-3xl lg:text-4xl font-bold text-white mb-2">{leadership.role}</h3>
-              <p className="font-body text-xl" style={{ color: '#C4B5FD' }}>{leadership.organization}</p>
-              <p className="font-body text-base mb-6" style={{ color: '#8B7FA0' }}>{leadership.chapter}</p>
-              <p className="font-body text-base leading-relaxed max-w-2xl" style={{ color: '#B4A7CE' }}>{leadership.description}</p>
+
+              <div className="lg:col-span-4">
+                <div className="rounded-xl p-5 bg-[#F5F7FA] border border-[#DCE1E8] space-y-3 font-body text-sm">
+                  <div className="flex justify-between pb-2.5 border-b border-[#DCE1E8]">
+                    <span className="text-[#64748B]">Organization</span>
+                    <span className="font-medium text-[#111827]">Medha</span>
+                  </div>
+                  <div className="flex justify-between pb-2.5 border-b border-[#DCE1E8]">
+                    <span className="text-[#64748B]">Chapter</span>
+                    <span className="font-medium text-[#111827]">Lucknow, UP</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[#64748B]">Focus</span>
+                    <span className="font-medium text-[#1E3A5F]">Youth &amp; Rural Impact</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </FadeInView>
 
-        <div className="grid md:grid-cols-2 gap-5 mb-16">
+        <div className="grid md:grid-cols-2 gap-5 mb-12">
           {leadership.responsibilities.map((item, index) => {
             const Icon = responsibilityIcons[index];
             return (
-              <FadeInView key={index} delay={index * 0.1}>
-                <Card className="border shadow-sm hover:shadow-md h-full" style={{ backgroundColor: '#FEFCFF', borderColor: '#E9E4F0', transition: 'box-shadow 0.3s ease' }}>
-                  <CardContent className="p-6 lg:p-8">
-                    <div className="flex items-start gap-4">
-                      <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#F5F3FF' }}>
-                        <Icon size={20} style={{ color: '#8B5CF6' }} />
-                      </div>
-                      <div>
-                        <h4 className="font-heading text-lg font-semibold mb-2" style={{ color: '#1E1033' }}>{item.title}</h4>
-                        <p className="font-body text-sm leading-relaxed" style={{ color: '#6B5F7B' }}>{item.description}</p>
-                      </div>
+              <FadeInView key={item.title} delay={index * 0.06}>
+                <div className="editorial-card rounded-xl p-6 h-full">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 bg-[#EEF3F9] text-[#1E3A5F]">
+                      <Icon size={19} />
                     </div>
-                  </CardContent>
-                </Card>
+                    <div>
+                      <h4 className="font-heading text-lg font-semibold text-[#111827] mb-1.5">
+                        {item.title}
+                      </h4>
+                      <p className="font-body text-sm leading-relaxed text-[#4B5563]">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </FadeInView>
             );
           })}
         </div>
 
-        <FadeInView delay={0.2}>
-          <div className="text-center mb-8">
-            <h3 className="font-heading text-2xl font-bold" style={{ color: '#1E1033' }}>Lucknow Medhavi \u2014 Core Values</h3>
+        <FadeInView delay={0.12}>
+          <div className="mb-6">
+            <h3 className="font-heading text-xl font-semibold text-[#111827]">
+              Lucknow Medhavi &mdash; Core Values
+            </h3>
           </div>
         </FadeInView>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {leadership.values.map((value, index) => {
             const Icon = valueIcons[index];
             return (
-              <FadeInView key={index} delay={index * 0.08}>
-                <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.3 }} className="text-center p-6 rounded-2xl shadow-sm" style={{ backgroundColor: '#FAF5FF' }}>
-                  <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3" style={{ backgroundColor: '#F5F3FF' }}>
-                    <Icon size={22} style={{ color: '#8B5CF6' }} />
+              <FadeInView key={value.name} delay={index * 0.05}>
+                <div className="editorial-card rounded-xl p-5 h-full">
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-3.5 bg-[#FAF4EA] text-[#8A5A18]">
+                    <Icon size={19} />
                   </div>
-                  <h4 className="font-heading text-base font-semibold mb-1" style={{ color: '#1E1033' }}>{value.name}</h4>
-                  <p className="font-body text-xs" style={{ color: '#8B7FA0' }}>{value.description}</p>
-                </motion.div>
+                  <h4 className="font-heading text-base font-semibold text-[#111827] mb-1">
+                    {value.name}
+                  </h4>
+                  <p className="font-body text-xs sm:text-sm leading-relaxed text-[#4B5563]">
+                    {value.description}
+                  </p>
+                </div>
               </FadeInView>
             );
           })}
