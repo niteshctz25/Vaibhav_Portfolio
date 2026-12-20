@@ -5,9 +5,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog';
 import { FadeInView } from './Animations';
 
 const categoryStyles = {
-  Agriculture: { bg: '#16181C', text: '#FFFFFF', border: '#16181C' },
-  Leadership: { bg: '#E7E9EE', text: '#16181C', border: '#C5CAD2' },
-  Community: { bg: '#F4F5F7', text: '#353942', border: '#D0D5DD' }
+  Agriculture: { bg: '#EBF3F4', text: '#3F808B', border: '#D3E4E6' },
+  Leadership: { bg: '#FBF0E4', text: '#B87324', border: '#EEDBC5' },
+  Community: { bg: '#EEF3F6', text: '#283E4D', border: '#D8E3EA' }
 };
 
 const categories = ['All', 'Agriculture', 'Leadership', 'Community'];
@@ -24,7 +24,7 @@ const CertificatesSection = () => {
   return (
     <section
       id="certificates"
-      className="py-16 sm:py-20 lg:py-24 bg-band-silver border-b border-[#D0D5DD]"
+      className="py-16 sm:py-20 lg:py-24 bg-ivory-warm border-b border-[#E5DDD0]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <FadeInView>
@@ -32,8 +32,8 @@ const CertificatesSection = () => {
             <div>
               <p className="eyebrow mb-2">06 &mdash; Achievements</p>
               <h2
-                className="font-heading font-semibold tracking-tight text-[#111215] leading-tight"
-                style={{ fontSize: 'clamp(1.8rem, 3.4vw, 2.5rem)' }}
+                className="font-heading font-semibold tracking-tight text-[#283E4D] leading-tight"
+                style={{ fontSize: 'clamp(1.85rem, 3.4vw, 2.55rem)' }}
               >
                 Certificates &amp; Recognitions
               </h2>
@@ -50,11 +50,11 @@ const CertificatesSection = () => {
                     aria-selected={isActive}
                     onClick={() => setActiveCategory(cat)}
                     id={`cert-filter-${cat.toLowerCase()}`}
-                    className="px-3.5 py-1.5 rounded-lg font-body text-xs sm:text-sm font-medium border transition-colors"
+                    className="px-4 py-1.5 rounded-full font-body text-xs sm:text-sm font-medium border transition-colors"
                     style={
                       isActive
-                        ? { backgroundColor: '#16181C', color: '#FFFFFF', borderColor: '#16181C' }
-                        : { backgroundColor: '#FFFFFF', color: '#353942', borderColor: '#CFD4DC' }
+                        ? { backgroundColor: '#3F808B', color: '#FFFFFF', borderColor: '#3F808B' }
+                        : { backgroundColor: '#FFFFFF', color: '#4A5560', borderColor: '#E3DBD0' }
                     }
                   >
                     {cat}
@@ -73,12 +73,12 @@ const CertificatesSection = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedCert(cert)}
-                  className="frame-card corner-frame w-full text-left rounded-2xl p-6 sm:p-7 h-full flex flex-col justify-between group"
+                  className="academic-card w-full text-left p-6 sm:p-7 h-full flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E5E7EB]">
+                    <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#EFEAE0]">
                       <span
-                        className="inline-flex items-center font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded border font-medium"
+                        className="inline-flex items-center font-body text-[11px] px-3 py-1 rounded-full border font-medium"
                         style={{
                           backgroundColor: style.bg,
                           color: style.text,
@@ -89,24 +89,24 @@ const CertificatesSection = () => {
                       </span>
                       <ArrowUpRight
                         size={16}
-                        className="text-[#878D99] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#111215]"
+                        className="text-[#8A949E] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#3F808B]"
                       />
                     </div>
 
-                    <h3 className="font-heading text-lg font-semibold text-[#111215] leading-snug mb-2">
+                    <h3 className="font-heading text-lg font-semibold text-[#283E4D] leading-snug mb-2">
                       {cert.title}
                     </h3>
-                    <p className="font-body text-sm text-[#4B505C] leading-relaxed">
+                    <p className="font-body text-sm text-[#4A5560] leading-relaxed">
                       {cert.issuer}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#ECEEF2] flex items-center justify-between text-[11px] font-mono text-[#5D626E]">
-                    <span className="inline-flex items-center gap-1.5 text-[#16181C]">
+                  <div className="mt-6 pt-4 border-t border-[#F1ECE3] flex items-center justify-between text-xs font-body text-[#6B7680]">
+                    <span className="inline-flex items-center gap-1.5 text-[#3F808B] font-medium">
                       <CheckCircle2 size={13} />
                       Verified
                     </span>
-                    <span>{cert.year}</span>
+                    <span className="font-mono text-[11px]">{cert.year}</span>
                   </div>
                 </button>
               </FadeInView>
@@ -116,28 +116,35 @@ const CertificatesSection = () => {
       </div>
 
       <Dialog open={!!selectedCert} onOpenChange={() => setSelectedCert(null)}>
-        <DialogContent className="max-w-md bg-white border border-[#CFD4DC] shadow-2xl rounded-2xl">
+        <DialogContent className="max-w-md bg-[#FDFBF7] border border-[#E5DDD0] shadow-xl rounded-[22px]">
           <DialogHeader>
-            <DialogTitle className="font-heading text-xl text-[#111215]">
+            <DialogTitle className="font-heading text-xl text-[#283E4D]">
               {selectedCert?.title}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 pt-2">
-            <div className="w-full h-36 rounded-xl flex items-center justify-center bg-[#16181C] text-white border border-[#16181C]">
+            <div
+              className="w-full h-36 rounded-2xl flex items-center justify-center border"
+              style={{
+                backgroundColor: categoryStyles[selectedCert?.category]?.bg || '#EBF3F4',
+                borderColor: categoryStyles[selectedCert?.category]?.border || '#D3E4E6',
+                color: categoryStyles[selectedCert?.category]?.text || '#3F808B'
+              }}
+            >
               <Award size={48} />
             </div>
-            <dl className="space-y-2.5 text-sm font-body bg-[#F4F5F7] p-4 rounded-xl border border-[#D6DAE0]">
+            <dl className="space-y-2.5 text-sm font-body bg-white p-4 rounded-xl border border-[#E6DFD3]">
               <div className="flex justify-between gap-4">
-                <dt className="text-[#5D626E]">Issued by</dt>
-                <dd className="font-medium text-[#111215] text-right">{selectedCert?.issuer}</dd>
+                <dt className="text-[#6B7680]">Issued by</dt>
+                <dd className="font-medium text-[#283E4D] text-right">{selectedCert?.issuer}</dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-[#5D626E]">Year</dt>
-                <dd className="font-mono font-medium text-[#111215]">{selectedCert?.year}</dd>
+                <dt className="text-[#6B7680]">Year</dt>
+                <dd className="font-mono font-medium text-[#283E4D]">{selectedCert?.year}</dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-[#5D626E]">Category</dt>
-                <dd className="font-medium text-[#111215]">{selectedCert?.category}</dd>
+                <dt className="text-[#6B7680]">Category</dt>
+                <dd className="font-medium text-[#283E4D]">{selectedCert?.category}</dd>
               </div>
             </dl>
           </div>

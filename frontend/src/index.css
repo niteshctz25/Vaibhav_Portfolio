@@ -15,26 +15,26 @@ code {
 
 @layer base {
     :root {
-        --background: 220 14% 93%;
-        --foreground: 220 14% 10%;
-        --card: 0 0% 100%;
-        --card-foreground: 220 14% 10%;
+        --background: 37 52% 94%;
+        --foreground: 204 32% 23%;
+        --card: 40 50% 99%;
+        --card-foreground: 204 32% 23%;
         --popover: 0 0% 100%;
-        --popover-foreground: 220 14% 10%;
-        --primary: 220 13% 11%;
+        --popover-foreground: 204 32% 23%;
+        --primary: 189 37% 40%;
         --primary-foreground: 0 0% 100%;
-        --secondary: 220 14% 90%;
-        --secondary-foreground: 220 14% 14%;
-        --muted: 220 12% 89%;
-        --muted-foreground: 220 9% 42%;
-        --accent: 220 10% 30%;
+        --secondary: 202 29% 95%;
+        --secondary-foreground: 204 32% 23%;
+        --muted: 37 33% 93%;
+        --muted-foreground: 210 13% 33%;
+        --accent: 30 69% 51%;
         --accent-foreground: 0 0% 100%;
         --destructive: 0 72% 48%;
         --destructive-foreground: 0 0% 98%;
-        --border: 220 12% 83%;
-        --input: 220 12% 83%;
-        --ring: 220 13% 18%;
-        --radius: 0.75rem;
+        --border: 35 28% 87%;
+        --input: 35 25% 84%;
+        --ring: 189 37% 40%;
+        --radius: 1rem;
     }
 }
 

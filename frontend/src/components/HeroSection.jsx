@@ -3,13 +3,14 @@ import {
   ArrowRight,
   GraduationCap,
   Sprout,
-  Award,
+  Bookmark,
   MapPin,
   FileText,
   Mail,
-  BookOpen
+  BookOpen,
+  BarChart3
 } from 'lucide-react';
-import { personalInfo, certificates } from '../data/mock';
+import { personalInfo } from '../data/mock';
 
 const HeroSection = () => {
   const scrollTo = (id) => {
@@ -17,75 +18,86 @@ const HeroSection = () => {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const overviewStats = [
+  const statCards = [
     {
-      index: '01',
-      label: 'Current Degree',
-      value: 'MBA in Agribusiness',
-      meta: 'Currently Pursuing',
+      meta: '01 · CURRENT DEGREE',
+      title: 'MBA in Agribusiness',
+      sub: 'Currently Pursuing · Strategy & Finance',
       icon: GraduationCap,
-      dark: true
+      cardClass: 'tint-slate',
+      iconBg: 'rgba(63, 128, 139, 0.12)',
+      iconColor: '#3F808B'
     },
     {
-      index: '02',
-      label: 'Completed Degree',
-      value: 'B.Sc. Agriculture',
-      meta: 'Bachelor of Science',
+      meta: '02 · COMPLETED DEGREE',
+      title: 'B.Sc. Agriculture',
+      sub: 'Bachelor of Science · Agronomy',
       icon: Sprout,
-      dark: false
+      cardClass: 'tint-sand',
+      iconBg: 'rgba(184, 138, 88, 0.14)',
+      iconColor: '#B88A58'
     },
     {
-      index: '03',
-      label: 'Leadership',
-      value: 'Vice Head',
-      meta: 'Medha Org, Lucknow',
-      icon: Award,
-      dark: false
+      meta: '03 · LEADERSHIP',
+      title: 'Vice Head',
+      sub: 'Medha Org, Lucknow · 2+ Years',
+      icon: Bookmark,
+      cardClass: 'tint-champagne',
+      iconBg: 'rgba(217, 130, 43, 0.14)',
+      iconColor: '#D9822B'
     },
     {
-      index: '04',
-      label: 'Credentials',
-      value: `${certificates.length} Certificates`,
-      meta: '50+ Community Events',
+      meta: '04 · CREDENTIALS',
+      title: '6+ Certificates',
+      sub: '50+ Community Events',
       icon: BookOpen,
-      dark: false
+      cardClass: 'tint-teal',
+      iconBg: 'rgba(63, 128, 139, 0.12)',
+      iconColor: '#3F808B'
     }
   ];
 
   return (
     <section
       id="hero"
-      className="pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 bg-mesh-light border-b border-[#D0D5DD]"
+      className="pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 bg-ivory-grid border-b border-[#E5DDD0]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-        {/* Main detailed hero frame */}
-        <div className="frame-card corner-frame rounded-2xl p-6 sm:p-9 lg:p-11">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Centered floating hero card */}
+        <div className="academic-hero-card p-6 sm:p-10 lg:p-12 overflow-hidden relative">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Left column */}
             <div className="lg:col-span-7 order-2 lg:order-1">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16181C] text-white font-mono text-[10px] uppercase tracking-[0.12em]">
-                  <MapPin size={11} />
+              {/* Top row of 3 pill badges */}
+              <div className="flex flex-wrap items-center gap-2.5 mb-6">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#3F808B] text-white font-body text-xs font-medium shadow-sm">
+                  <GraduationCap size={13} />
+                  Academic Portfolio
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EEF3F6] border border-[#DCE5EC] text-[#283E4D] font-body text-xs font-medium">
+                  <MapPin size={13} className="text-[#3F808B]" />
                   {personalInfo.location}
                 </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EEF0F3] border border-[#CFD4DC] text-[#353942] font-mono text-[10px] uppercase tracking-[0.12em]">
-                  Agriculture &amp; Agribusiness
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FBF0E4] border border-[#EEDBC5] text-[#6B4A23] font-body text-xs font-medium">
+                  <BarChart3 size={13} className="text-[#D9822B]" />
+                  Agribusiness &amp; Ag-Tech
                 </span>
               </div>
 
               <h1
-                className="font-heading font-semibold tracking-tight text-[#111215] leading-[1.08] mb-3"
-                style={{ fontSize: 'clamp(2.4rem, 5vw, 3.85rem)' }}
+                className="font-heading font-semibold tracking-tight text-[#283E4D] leading-[1.08] mb-3"
+                style={{ fontSize: 'clamp(2.5rem, 5vw, 3.85rem)' }}
               >
                 {personalInfo.name}
               </h1>
 
-              <p className="font-body text-base sm:text-lg font-medium text-[#353942] mb-4">
+              <p className="font-body text-base sm:text-lg font-medium text-[#3F808B] mb-3.5">
                 {personalInfo.tagline}
               </p>
 
-              <div className="section-rule mb-5" />
+              <div className="teal-rule mb-5" />
 
-              <p className="font-body text-sm sm:text-[15px] leading-[1.75] text-[#4B505C] max-w-xl mb-8">
+              <p className="font-body text-sm sm:text-[15.5px] leading-[1.78] text-[#4A5560] max-w-xl mb-8">
                 {personalInfo.intro} Serving as Vice Head of Medha Organization&apos;s Lucknow
                 Chapter while building practical expertise across agronomy, rural outreach, and
                 agribusiness management.
@@ -95,106 +107,167 @@ const HeroSection = () => {
                 <button
                   type="button"
                   onClick={() => scrollTo('#education')}
-                  className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-body text-sm font-medium"
+                  className="btn-teal inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-body text-sm font-medium group"
                   id="hero-education-cta"
                 >
-                  View Education &amp; Profile
-                  <ArrowRight size={15} />
+                  View Academic Profile
+                  <ArrowRight
+                    size={15}
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  />
                 </button>
                 <button
                   type="button"
                   onClick={() => scrollTo('#resume')}
-                  className="btn-secondary inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-body text-sm font-medium"
+                  className="btn-ivory-outline inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-body text-sm font-medium"
                   id="hero-resume-cta"
                 >
-                  <FileText size={15} />
-                  Resume
+                  <FileText size={15} className="text-[#5D6C77]" />
+                  Download Resume / CV
                 </button>
                 <button
                   type="button"
                   onClick={() => scrollTo('#contact')}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-body text-sm font-medium text-[#353942] hover:text-[#111215] hover:bg-[#E7E9EE] transition-colors"
+                  className="btn-slate-soft inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-body text-sm font-medium"
                   id="hero-contact-cta"
                 >
-                  <Mail size={15} />
+                  <Mail size={15} className="text-[#3F808B]" />
                   Contact
                 </button>
               </div>
             </div>
 
-            {/* Circular monochrome portrait frame */}
-            <div className="lg:col-span-5 order-1 lg:order-2 flex flex-col items-center lg:items-end">
-              <div className="relative">
-                <div className="portrait-ring">
-                  <div className="w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden bg-[#1B1D22] border-2 border-[#16181C]/15">
-                    <img
-                      src={`${process.env.PUBLIC_URL}/images/profile.png`}
-                      alt="Vaibhav Singh"
-                      className="w-full h-full object-cover object-top"
+            {/* Right column: circular portrait with concentric geometric rings & curved micro-text */}
+            <div className="lg:col-span-5 order-1 lg:order-2 flex flex-col items-center">
+              <div className="relative flex items-center justify-center w-[280px] h-[280px] sm:w-[320px] sm:h-[320px]">
+                {/* Concentric technical rings & curved top-right arc text */}
+                <svg
+                  viewBox="0 0 360 360"
+                  className="absolute inset-0 w-full h-full pointer-events-none select-none overflow-visible"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <path
+                      id="arcTextTopRight"
+                      d="M 180,180 m -154,0 a 154,154 0 1,1 308,0"
                     />
-                  </div>
+                  </defs>
+
+                  {/* Subtle extending compass axes */}
+                  <line x1="180" y1="-8" x2="180" y2="368" stroke="#283E4D" strokeOpacity="0.06" strokeWidth="1" />
+                  <line x1="-8" y1="180" x2="368" y2="180" stroke="#283E4D" strokeOpacity="0.06" strokeWidth="1" />
+
+                  {/* Outer dashed technical ring */}
+                  <circle
+                    cx="180"
+                    cy="180"
+                    r="164"
+                    fill="none"
+                    stroke="#D9C5A8"
+                    strokeWidth="1"
+                    strokeDasharray="4 6"
+                  />
+
+                  {/* Slate blue concentric ring */}
+                  <circle
+                    cx="180"
+                    cy="180"
+                    r="146"
+                    fill="none"
+                    stroke="#9FB8C4"
+                    strokeWidth="1.25"
+                    strokeOpacity="0.7"
+                  />
+
+                  {/* Champagne sand inner accent ring */}
+                  <circle
+                    cx="180"
+                    cy="180"
+                    r="134"
+                    fill="none"
+                    stroke="#D9C5A8"
+                    strokeWidth="1"
+                    strokeOpacity="0.75"
+                  />
+
+                  {/* Subtle compass ticks */}
+                  <circle cx="180" cy="16" r="2.5" fill="#B88A58" opacity="0.6" />
+                  <circle cx="344" cy="180" r="2.5" fill="#3F808B" opacity="0.55" />
+                  <circle cx="16" cy="180" r="2.5" fill="#3F808B" opacity="0.55" />
+
+                  {/* Curved micro-text along the top-right arc */}
+                  <text
+                    fill="#5D6C77"
+                    fontSize="9.2"
+                    fontWeight="500"
+                    letterSpacing="2.2"
+                    className="font-body uppercase"
+                  >
+                    <textPath href="#arcTextTopRight" startOffset="53%">
+                      MBA CANDIDATE · RESEARCH &amp; MANAGEMENT
+                    </textPath>
+                  </text>
+                </svg>
+
+                {/* Portrait photo (natural, no B&W filter applied) */}
+                <div
+                  className="relative z-10 w-[212px] h-[212px] sm:w-[244px] sm:h-[244px] rounded-full overflow-hidden bg-[#EEF3F6]"
+                  style={{
+                    border: '4px solid #FFFFFF',
+                    boxShadow: '0 14px 32px -12px rgba(40, 62, 77, 0.22)'
+                  }}
+                >
+                  <img
+                    src={`${process.env.PUBLIC_URL}/images/profile.png`}
+                    alt="Vaibhav Singh"
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
-                <div className="mt-4 flex items-center justify-center gap-2">
-                  <span className="h-px w-6 bg-[#9CA3AF]" />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4B505C]">
-                    B.Sc. Agri &middot; MBA Agribusiness
+
+                {/* Floating white glassmorphism pill overlapping bottom-right */}
+                <div className="glass-badge z-20 absolute bottom-6 right-0 sm:bottom-8 sm:-right-2 px-3.5 py-2 rounded-full flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-full bg-[#EBF3F4] flex items-center justify-center text-[#3F808B]">
+                    <GraduationCap size={12} />
                   </span>
-                  <span className="h-px w-6 bg-[#9CA3AF]" />
+                  <span className="font-body text-[11.5px] font-medium text-[#283E4D] whitespace-nowrap">
+                    MBA Candidate &middot; Agribusiness
+                  </span>
                 </div>
               </div>
+
+              {/* Caption below circle */}
+              <p className="mt-2 font-body text-[11px] font-medium uppercase tracking-[0.14em] text-[#6B7680] text-center">
+                &mdash; B.SC. AGRI &middot; MBA AGRIBUSINESS &mdash;
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Detailed medium-frame overview cards */}
+        {/* Four pastel stat cards row directly below hero */}
         <div
-          className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-          aria-label="Portfolio overview"
+          className="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4"
+          aria-label="Academic and leadership summary"
         >
-          {overviewStats.map((stat) => {
-            const Icon = stat.icon;
+          {statCards.map((card) => {
+            const Icon = card.icon;
             return (
               <div
-                key={stat.label}
-                className={`rounded-xl p-5 flex flex-col justify-between ${
-                  stat.dark ? 'frame-card-dark text-white' : 'frame-card text-[#111215]'
-                }`}
+                key={card.meta}
+                className={`stat-card p-5 flex flex-col justify-between ${card.cardClass}`}
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div
-                    className={`w-9 h-9 rounded-lg flex items-center justify-center ${
-                      stat.dark
-                        ? 'bg-white/10 text-white border border-white/15'
-                        : 'bg-[#F2F3F5] text-[#16181C] border border-[#D6DAE0]'
-                    }`}
-                  >
-                    <Icon size={17} />
-                  </div>
-                  <span
-                    className={`font-mono text-[10px] tracking-[0.12em] ${
-                      stat.dark ? 'text-white/50' : 'text-[#878D99]'
-                    }`}
-                  >
-                    {stat.index}
-                  </span>
+                <div
+                  className="w-9 h-9 rounded-xl flex items-center justify-center mb-4"
+                  style={{ backgroundColor: card.iconBg, color: card.iconColor }}
+                >
+                  <Icon size={18} />
                 </div>
                 <div>
-                  <p
-                    className={`font-mono text-[10px] uppercase tracking-[0.1em] ${
-                      stat.dark ? 'text-white/60' : 'text-[#5D626E]'
-                    }`}
-                  >
-                    {stat.label}
+                  <p className="meta-label mb-1">{card.meta}</p>
+                  <p className="font-heading text-[1.15rem] font-semibold text-[#283E4D] leading-snug">
+                    {card.title}
                   </p>
-                  <p className="font-heading text-lg font-semibold mt-0.5 leading-snug">
-                    {stat.value}
-                  </p>
-                  <p
-                    className={`font-body text-xs mt-1 ${
-                      stat.dark ? 'text-white/65' : 'text-[#5D626E]'
-                    }`}
-                  >
-                    {stat.meta}
+                  <p className="font-body text-xs text-[#4A5560] mt-1 leading-relaxed">
+                    {card.sub}
                   </p>
                 </div>
               </div>

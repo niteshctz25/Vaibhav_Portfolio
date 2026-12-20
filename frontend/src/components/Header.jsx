@@ -57,26 +57,37 @@ const Header = () => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        scrolled ? 'nav-mono-scrolled' : 'nav-mono'
+        scrolled ? 'nav-academic-scrolled' : 'nav-academic'
       }`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-16 lg:h-[72px]">
+          {/* Left: Circular VS monogram in dusty teal outline + serif name */}
           <a
             href="#hero"
             onClick={(e) => handleNavClick(e, '#hero')}
-            className="flex items-center gap-3 text-[#111215]"
+            className="flex items-center gap-3 text-[#283E4D] flex-shrink-0"
             id="brand-logo"
           >
-            <span className="w-8 h-8 rounded-full flex items-center justify-center font-heading text-xs font-semibold tracking-wider text-white bg-[#16181C] shadow-sm">
+            <span
+              className="w-9 h-9 rounded-full flex items-center justify-center font-heading text-xs font-semibold tracking-wider bg-[#EBF3F4]"
+              style={{
+                border: '1.5px solid #3F808B',
+                color: '#3F808B'
+              }}
+            >
               VS
             </span>
-            <span className="font-heading text-lg font-semibold tracking-tight">
+            <span className="font-heading text-lg font-semibold tracking-tight text-[#283E4D]">
               Vaibhav Singh
             </span>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
+          {/* Center: Clean horizontal navigation */}
+          <nav
+            className="hidden lg:flex items-center gap-1"
+            aria-label="Primary navigation"
+          >
             {navLinks.map((link) => {
               const isActive = activeSection === link.href;
               return (
@@ -84,30 +95,34 @@ const Header = () => {
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="px-3 py-1.5 rounded-md font-body text-sm font-medium transition-all duration-150"
+                  className="px-3 py-1.5 rounded-full font-body text-[13.5px] font-medium transition-colors duration-150"
                   style={{
-                    color: isActive ? '#111215' : '#5D626E',
-                    backgroundColor: isActive ? '#E4E7EC' : 'transparent'
+                    color: isActive ? '#3F808B' : '#4A5560',
+                    backgroundColor: isActive ? 'rgba(63, 128, 139, 0.08)' : 'transparent'
                   }}
                 >
                   {link.label}
                 </a>
               );
             })}
+          </nav>
+
+          {/* Right: Contact Me pill */}
+          <div className="hidden lg:flex items-center flex-shrink-0">
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="btn-primary ml-3 font-body text-sm px-4 py-2 rounded-lg font-medium"
+              className="btn-teal font-body text-[13.5px] font-medium px-5 py-2 rounded-full"
               id="header-contact-cta"
             >
-              Contact
+              Contact Me
             </a>
-          </nav>
+          </div>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 -mr-2 rounded-lg text-[#16181C] hover:bg-[#E4E7EC] transition-colors"
+            className="lg:hidden p-2 -mr-2 rounded-lg text-[#283E4D] hover:bg-[#EEF3F6] transition-colors"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             id="mobile-menu-toggle"
@@ -137,21 +152,21 @@ const Header = () => {
                     onClick={(e) => handleNavClick(e, link.href)}
                     className="block py-2.5 px-3 rounded-lg font-body text-sm font-medium transition-colors"
                     style={{
-                      color: isActive ? '#111215' : '#4B505C',
-                      backgroundColor: isActive ? '#E7E9EE' : 'transparent'
+                      color: isActive ? '#3F808B' : '#4A5560',
+                      backgroundColor: isActive ? '#EBF3F4' : 'transparent'
                     }}
                   >
                     {link.label}
                   </a>
                 );
               })}
-              <div className="pt-2 mt-1 border-t border-[#D6DAE0]">
+              <div className="pt-2 mt-1 border-t border-[#E5DDD0]">
                 <a
                   href="#contact"
                   onClick={(e) => handleNavClick(e, '#contact')}
-                  className="btn-primary flex items-center justify-center w-full py-2.5 rounded-lg font-body text-sm font-medium"
+                  className="btn-teal flex items-center justify-center w-full py-2.5 rounded-full font-body text-sm font-medium"
                 >
-                  Contact
+                  Contact Me
                 </a>
               </div>
             </div>

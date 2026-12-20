@@ -51,11 +51,12 @@ const SkillsSection = () => {
   const [activeTab, setActiveTab] = useState('agriculture');
   const activeSkills = skillTracks[activeTab];
   const currentTabMeta = tabs.find((t) => t.id === activeTab);
+  const isAgri = activeTab === 'agriculture';
 
   return (
     <section
       id="skills"
-      className="py-16 sm:py-20 lg:py-24 bg-band-pearl border-b border-[#D0D5DD] relative"
+      className="py-16 sm:py-20 lg:py-24 bg-ivory-soft border-b border-[#E5DDD0] relative"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <FadeInView>
@@ -63,15 +64,15 @@ const SkillsSection = () => {
             <div>
               <p className="eyebrow mb-2">03 &mdash; Capabilities</p>
               <h2
-                className="font-heading font-semibold tracking-tight text-[#111215] leading-tight"
-                style={{ fontSize: 'clamp(1.8rem, 3.4vw, 2.5rem)' }}
+                className="font-heading font-semibold tracking-tight text-[#283E4D] leading-tight"
+                style={{ fontSize: 'clamp(1.85rem, 3.4vw, 2.55rem)' }}
               >
                 Science &amp; Management Capabilities
               </h2>
             </div>
 
             <div
-              className="inline-flex flex-col sm:flex-row p-1 rounded-xl gap-1 border border-[#CFD4DC] bg-[#E7E9EE] w-full sm:w-auto"
+              className="inline-flex flex-col sm:flex-row p-1 rounded-full gap-1 border border-[#DDE4E8] bg-[#EEF3F6] w-full sm:w-auto"
               role="tablist"
               aria-label="Capability tracks"
             >
@@ -85,13 +86,13 @@ const SkillsSection = () => {
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
                     id={`skills-tab-${tab.id}`}
-                    className="relative px-4 py-2 rounded-lg font-body text-sm font-medium transition-colors whitespace-nowrap"
-                    style={{ color: isActive ? '#FFFFFF' : '#353942' }}
+                    className="relative px-4 py-2 rounded-full font-body text-sm font-medium transition-colors whitespace-nowrap"
+                    style={{ color: isActive ? '#FFFFFF' : '#283E4D' }}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="skills-active-tab"
-                        className="absolute inset-0 rounded-lg bg-[#16181C] shadow-sm"
+                        className="absolute inset-0 rounded-full bg-[#3F808B] shadow-sm"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                       />
                     )}
@@ -111,9 +112,7 @@ const SkillsSection = () => {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.24 }}
           >
-            <p className="font-mono text-[11px] uppercase tracking-[0.1em] mb-6 text-[#5D626E]">
-              {currentTabMeta?.subtitle}
-            </p>
+            <p className="meta-label mb-6">{currentTabMeta?.subtitle}</p>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {activeSkills.map((skill, index) => {
@@ -124,29 +123,41 @@ const SkillsSection = () => {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: index * 0.04 }}
-                    className="frame-card corner-frame rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+                    className="academic-card p-6 sm:p-7 flex flex-col justify-between"
                   >
                     <div>
-                      <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E5E7EB]">
-                        <div className="w-11 h-11 rounded-lg flex items-center justify-center bg-[#16181C] text-white shadow-sm">
-                          <Icon size={20} />
+                      <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#EFEAE0]">
+                        <div
+                          className="w-10 h-10 rounded-xl flex items-center justify-center"
+                          style={
+                            isAgri
+                              ? { backgroundColor: '#EBF3F4', color: '#3F808B' }
+                              : { backgroundColor: '#FBF0E4', color: '#D9822B' }
+                          }
+                        >
+                          <Icon size={19} />
                         </div>
-                        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#878D99]">
-                          0{index + 1}
-                        </span>
+                        <span className="meta-label">0{index + 1}</span>
                       </div>
 
-                      <h3 className="font-heading text-xl font-semibold mb-2 text-[#111215]">
+                      <h3 className="font-heading text-xl font-semibold mb-2 text-[#283E4D]">
                         {skill.name}
                       </h3>
-                      <p className="font-body text-sm leading-relaxed text-[#4B505C]">
+                      <p className="font-body text-sm leading-relaxed text-[#4A5560]">
                         {skill.description}
                       </p>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-[#ECEEF2] flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.12em]">
-                      <span className="text-[#5D626E]">Core Competency</span>
-                      <span className="px-2.5 py-1 rounded bg-[#F2F3F5] border border-[#D6DAE0] text-[#16181C]">
+                    <div className="mt-6 pt-4 border-t border-[#F1ECE3] flex items-center justify-between">
+                      <span className="meta-label">Core Competency</span>
+                      <span
+                        className="px-2.5 py-1 rounded-full font-body text-[11px] font-medium"
+                        style={
+                          isAgri
+                            ? { backgroundColor: '#EEF3F6', color: '#3F808B' }
+                            : { backgroundColor: '#FBF0E4', color: '#B87324' }
+                        }
+                      >
                         {currentTabMeta?.badge}
                       </span>
                     </div>

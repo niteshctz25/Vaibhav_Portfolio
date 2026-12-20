@@ -15,21 +15,21 @@ const ResumeSection = () => {
   };
 
   return (
-    <section id="resume" className="py-16 sm:py-20 bg-band-pearl border-b border-[#D0D5DD]">
+    <section id="resume" className="py-16 sm:py-20 bg-ivory-soft border-b border-[#E5DDD0]">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <FadeInView>
-          <div className="frame-card-dark corner-frame corner-frame-light rounded-2xl p-7 sm:p-10 lg:p-12 text-white">
+          <div className="tint-slate rounded-[22px] p-7 sm:p-10 lg:p-12 shadow-sm">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="flex items-start sm:items-center gap-5">
-                <div className="w-14 h-14 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center flex-shrink-0 text-white">
+                <div className="w-14 h-14 rounded-2xl bg-white border border-[#DCE5EC] flex items-center justify-center flex-shrink-0 text-[#3F808B] shadow-sm">
                   <FileText size={26} />
                 </div>
                 <div>
-                  <p className="eyebrow-light mb-1.5">Curriculum Vitae</p>
-                  <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-white">
-                    Download My Resume
+                  <p className="eyebrow mb-1.5">Curriculum Vitae</p>
+                  <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#283E4D]">
+                    Download Resume / CV
                   </h2>
-                  <p className="font-body text-sm sm:text-base text-white/75 mt-1.5 max-w-xl leading-relaxed">
+                  <p className="font-body text-sm sm:text-base text-[#4A5560] mt-1.5 max-w-xl leading-relaxed">
                     Get a concise overview of my education (B.Sc. Agriculture &amp; MBA in
                     Agribusiness), community leadership, and certifications.
                   </p>
@@ -39,7 +39,7 @@ const ResumeSection = () => {
               <button
                 type="button"
                 onClick={handleDownload}
-                className="btn-light inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold flex-shrink-0 group"
+                className="btn-teal inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-body text-sm font-medium flex-shrink-0 group"
                 id="resume-download-btn"
               >
                 <Download size={16} />
