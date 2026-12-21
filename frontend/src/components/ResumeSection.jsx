@@ -19,7 +19,7 @@ const ResumeSection = () => {
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <FadeInView>
           <div className="tint-slate rounded-[22px] p-7 sm:p-10 lg:p-12 shadow-sm">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 lg:gap-8">
               <div className="flex items-start sm:items-center gap-5">
                 <div className="w-14 h-14 rounded-2xl bg-white border border-[#DCE5EC] flex items-center justify-center flex-shrink-0 text-[#3F808B] shadow-sm">
                   <FileText size={26} />

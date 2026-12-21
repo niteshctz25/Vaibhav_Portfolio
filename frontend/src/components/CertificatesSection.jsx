@@ -65,7 +65,7 @@ const CertificatesSection = () => {
           </div>
         </FadeInView>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
           {filtered.map((cert, index) => {
             const style = categoryStyles[cert.category] || categoryStyles.Agriculture;
             return (

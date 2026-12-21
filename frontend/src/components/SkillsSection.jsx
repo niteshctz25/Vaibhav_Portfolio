@@ -60,7 +60,7 @@ const SkillsSection = () => {
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <FadeInView>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <p className="eyebrow mb-2">03 &mdash; Capabilities</p>
               <h2
@@ -114,7 +114,7 @@ const SkillsSection = () => {
           >
             <p className="meta-label mb-6">{currentTabMeta?.subtitle}</p>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
               {activeSkills.map((skill, index) => {
                 const Icon = iconMap[skill.icon] || Sprout;
                 return (

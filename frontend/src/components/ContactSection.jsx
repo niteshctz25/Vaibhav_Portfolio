@@ -44,8 +44,8 @@ const ContactSection = () => {
   return (
     <section id="contact" className="py-16 sm:py-20 lg:py-24 bg-ivory-warm">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-5">
+        <div className="grid md:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="md:col-span-5">
             <FadeInView>
               <p className="eyebrow mb-2">07 &mdash; Contact</p>
               <h2
@@ -122,7 +122,7 @@ const ContactSection = () => {
             </FadeInView>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="md:col-span-7">
             <FadeInView delay={0.1}>
               <div className="academic-hero-card p-6 sm:p-8 lg:p-9">
                 {submitted ? (

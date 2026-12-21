@@ -9,10 +9,10 @@ const AboutSection = () => {
       className="py-16 sm:py-20 lg:py-24 bg-ivory-warm border-b border-[#E5DDD0] relative"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-5">
+        <div className="grid md:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="md:col-span-5">
             <FadeInView>
-              <div className="lg:sticky lg:top-24">
+              <div className="md:sticky md:top-24">
                 <p className="eyebrow mb-2">02 &mdash; About Me</p>
                 <h2
                   className="font-heading font-semibold tracking-tight text-[#283E4D] leading-tight"
@@ -42,7 +42,7 @@ const AboutSection = () => {
             </FadeInView>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="md:col-span-7">
             <div className="academic-card p-7 sm:p-9 space-y-5">
               {aboutMe.paragraphs.map((paragraph, index) => (
                 <FadeInView key={index} delay={index * 0.06}>

@@ -65,9 +65,9 @@ const HeroSection = () => {
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Centered floating hero card */}
         <div className="academic-hero-card p-6 sm:p-10 lg:p-12 overflow-hidden relative">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <div className="grid md:grid-cols-12 gap-8 md:gap-6 lg:gap-8 items-center">
             {/* Left column */}
-            <div className="lg:col-span-7 order-2 lg:order-1">
+            <div className="md:col-span-7 order-2 md:order-1">
               {/* Top row of 3 pill badges */}
               <div className="flex flex-wrap items-center gap-2.5 mb-6">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#3F808B] text-white font-body text-xs font-medium shadow-sm">
@@ -138,8 +138,8 @@ const HeroSection = () => {
             </div>
 
             {/* Right column: circular portrait with concentric geometric rings & curved micro-text */}
-            <div className="lg:col-span-5 order-1 lg:order-2 flex flex-col items-center">
-              <div className="relative flex items-center justify-center w-[280px] h-[280px] sm:w-[320px] sm:h-[320px]">
+            <div className="md:col-span-5 order-1 md:order-2 flex flex-col items-center">
+              <div className="relative flex items-center justify-center w-[264px] h-[264px] sm:w-[290px] sm:h-[290px] md:w-[258px] md:h-[258px] lg:w-[320px] lg:h-[320px]">
                 {/* Concentric technical rings & curved top-right arc text */}
                 <svg
                   viewBox="0 0 360 360"
@@ -211,7 +211,7 @@ const HeroSection = () => {
 
                 {/* Portrait photo (natural, no B&W filter applied) */}
                 <div
-                  className="relative z-10 w-[212px] h-[212px] sm:w-[244px] sm:h-[244px] rounded-full overflow-hidden bg-[#EEF3F6]"
+                  className="relative z-10 w-[198px] h-[198px] sm:w-[218px] sm:h-[218px] md:w-[194px] md:h-[194px] lg:w-[244px] lg:h-[244px] rounded-full overflow-hidden bg-[#EEF3F6]"
                   style={{
                     border: '4px solid #FFFFFF',
                     boxShadow: '0 14px 32px -12px rgba(40, 62, 77, 0.22)'
@@ -225,11 +225,11 @@ const HeroSection = () => {
                 </div>
 
                 {/* Floating white glassmorphism pill overlapping bottom-right */}
-                <div className="glass-badge z-20 absolute bottom-6 right-0 sm:bottom-8 sm:-right-2 px-3.5 py-2 rounded-full flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#EBF3F4] flex items-center justify-center text-[#3F808B]">
+                <div className="glass-badge z-20 absolute bottom-4 right-0 md:bottom-3 md:-right-2 lg:bottom-8 lg:-right-2 px-3 lg:px-3.5 py-1.5 lg:py-2 rounded-full flex items-center gap-1.5 lg:gap-2">
+                  <span className="w-5 h-5 rounded-full bg-[#EBF3F4] flex items-center justify-center text-[#3F808B] flex-shrink-0">
                     <GraduationCap size={12} />
                   </span>
-                  <span className="font-body text-[11.5px] font-medium text-[#283E4D] whitespace-nowrap">
+                  <span className="font-body text-[10.5px] lg:text-[11.5px] font-medium text-[#283E4D] whitespace-nowrap">
                     MBA Candidate &middot; Agribusiness
                   </span>
                 </div>

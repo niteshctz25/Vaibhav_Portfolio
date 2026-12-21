@@ -66,11 +66,11 @@ const Header = () => {
           <a
             href="#hero"
             onClick={(e) => handleNavClick(e, '#hero')}
-            className="flex items-center gap-3 text-[#283E4D] flex-shrink-0"
+            className="flex items-center gap-2.5 lg:gap-3 text-[#283E4D] flex-shrink-0"
             id="brand-logo"
           >
             <span
-              className="w-9 h-9 rounded-full flex items-center justify-center font-heading text-xs font-semibold tracking-wider bg-[#EBF3F4]"
+              className="w-8 h-8 lg:w-9 lg:h-9 rounded-full flex items-center justify-center font-heading text-xs font-semibold tracking-wider bg-[#EBF3F4]"
               style={{
                 border: '1.5px solid #3F808B',
                 color: '#3F808B'
@@ -78,14 +78,14 @@ const Header = () => {
             >
               VS
             </span>
-            <span className="font-heading text-lg font-semibold tracking-tight text-[#283E4D]">
+            <span className="font-heading text-base lg:text-lg font-semibold tracking-tight text-[#283E4D] whitespace-nowrap">
               Vaibhav Singh
             </span>
           </a>
 
           {/* Center: Clean horizontal navigation */}
           <nav
-            className="hidden lg:flex items-center gap-1"
+            className="hidden md:flex items-center gap-0.5 lg:gap-1"
             aria-label="Primary navigation"
           >
             {navLinks.map((link) => {
@@ -95,7 +95,7 @@ const Header = () => {
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="px-3 py-1.5 rounded-full font-body text-[13.5px] font-medium transition-colors duration-150"
+                  className="px-2 lg:px-3 py-1.5 rounded-full font-body text-[12.5px] lg:text-[13.5px] font-medium transition-colors duration-150 whitespace-nowrap"
                   style={{
                     color: isActive ? '#3F808B' : '#4A5560',
                     backgroundColor: isActive ? 'rgba(63, 128, 139, 0.08)' : 'transparent'
@@ -108,11 +108,11 @@ const Header = () => {
           </nav>
 
           {/* Right: Contact Me pill */}
-          <div className="hidden lg:flex items-center flex-shrink-0">
+          <div className="hidden md:flex items-center flex-shrink-0">
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="btn-teal font-body text-[13.5px] font-medium px-5 py-2 rounded-full"
+              className="btn-teal font-body text-[12.5px] lg:text-[13.5px] font-medium px-3.5 lg:px-5 py-2 rounded-full whitespace-nowrap"
               id="header-contact-cta"
             >
               Contact Me
@@ -122,7 +122,7 @@ const Header = () => {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 -mr-2 rounded-lg text-[#283E4D] hover:bg-[#EEF3F6] transition-colors"
+            className="md:hidden p-2 -mr-2 rounded-lg text-[#283E4D] hover:bg-[#EEF3F6] transition-colors"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             id="mobile-menu-toggle"
@@ -139,7 +139,7 @@ const Header = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="lg:hidden mobile-drawer"
+            className="md:hidden mobile-drawer"
             aria-label="Mobile navigation"
           >
             <div className="max-w-6xl mx-auto px-5 py-3 flex flex-col gap-0.5">

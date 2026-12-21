@@ -39,8 +39,8 @@ const LeadershipSection = () => {
         {/* Light airy featured role card (no dark slab) */}
         <FadeInView delay={0.06}>
           <div className="tint-champagne rounded-[22px] p-7 sm:p-10 mb-8 shadow-sm">
-            <div className="grid lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-8">
+            <div className="grid md:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <div className="md:col-span-8">
                 <div className="inline-flex items-center gap-2 mb-5 px-3.5 py-1.5 rounded-full bg-white/80 border border-[#EEDBC5] text-[#B86E22] font-body text-xs font-semibold">
                   <Award size={13} />
                   Current Leadership Role
@@ -54,7 +54,7 @@ const LeadershipSection = () => {
                 </p>
               </div>
 
-              <div className="lg:col-span-4">
+              <div className="md:col-span-4">
                 <div className="rounded-2xl p-5 bg-white/90 border border-[#EEDBC5] space-y-3 font-body text-sm shadow-sm">
                   <div className="flex justify-between pb-2.5 border-b border-[#F2E6D7]">
                     <span className="text-[#6B7680]">Organization</span>
@@ -109,7 +109,7 @@ const LeadershipSection = () => {
           </div>
         </FadeInView>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           {leadership.values.map((value, index) => {
             const Icon = valueIcons[index];
             const tint = valueTints[index % valueTints.length];
