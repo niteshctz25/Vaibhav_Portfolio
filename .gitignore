@@ -10,12 +10,19 @@ node_modules/
 /frontend/build
 dist/
 
-# Environment files
+# Environment and credential files
 .env
+.env.*
+*.env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+credentials.json
+*.pem
+*.key
+.credentials
+archive.zip
 
 # Logs
 npm-debug.log*
@@ -24,29 +31,10 @@ yarn-error.log*
 
 # System files
 .DS_Store
-*.pem
 
 # IDE
 .idea/
 .vscode/
 
 # Mobile development
-android-sdk/-e 
-# Environment and credential files
-.env
-.env.*
-*.env
-credentials.json
-*.pem
-*.key
-.credentials
-archive.zip
--e 
-# Environment and credential files
-.env
-.env.*
-*.env
-credentials.json
-*.pem
-*.key
-.credentials
+android-sdk/

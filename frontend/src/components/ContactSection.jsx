@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Mail, Send, MapPin, CheckCircle2 } from 'lucide-react';
 import { personalInfo } from '../data/mock';
 import { Input } from './ui/input';
@@ -7,38 +7,75 @@ import { Label } from './ui/label';
 import { useToast } from '../hooks/use-toast';
 import { FadeInView } from './Animations';
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const SUBMIT_COOLDOWN_MS = 5000;
+
+const sanitizeText = (value) => value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+
 const ContactSection = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const lastSubmitRef = useRef(0);
   const { toast } = useToast();
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+
+    const now = Date.now();
+    if (now - lastSubmitRef.current < SUBMIT_COOLDOWN_MS) {
+      toast({
+        title: 'Please wait a moment',
+        description: 'To prevent spam, please wait a few seconds before submitting again.',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    const name = sanitizeText(formData.name);
+    const email = sanitizeText(formData.email);
+    const message = sanitizeText(formData.message);
+
+    if (!name || !email || !message) {
       toast({ title: 'Please fill in all fields', variant: 'destructive' });
       return;
     }
+
+    if (name.length > 100 || email.length > 160 || message.length > 2000) {
+      toast({
+        title: 'Input too long',
+        description: 'Please shorten your entry and try again.',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    if (!EMAIL_PATTERN.test(email)) {
+      toast({
+        title: 'Invalid email address',
+        description: 'Please enter a valid email address.',
+        variant: 'destructive'
+      });
+      return;
+    }
+
+    lastSubmitRef.current = now;
     setLoading(true);
     setTimeout(() => {
-      try {
-        const messages = JSON.parse(localStorage.getItem('contact_messages') || '[]');
-        messages.push({ ...formData, date: new Date().toISOString() });
-        localStorage.setItem('contact_messages', JSON.stringify(messages));
-      } catch (err) {
-        // Ignore storage quota issues
-      }
       setLoading(false);
       setSubmitted(true);
       setFormData({ name: '', email: '', message: '' });
       toast({
-        title: 'Message sent successfully!',
-        description: 'Thank you for reaching out. I will get back to you soon.'
+        title: 'Form validated',
+        description: `This static site does not store your data. To reach Vaibhav directly, please email ${personalInfo.email}.`
       });
-      setTimeout(() => setSubmitted(false), 4000);
-    }, 500);
+      setTimeout(() => setSubmitted(false), 5000);
+    }, 400);
   };
 
   return (
@@ -131,14 +168,21 @@ const ContactSection = () => {
                       <CheckCircle2 size={28} />
                     </div>
                     <h3 className="font-heading text-xl font-semibold text-[#283E4D]">
-                      Message Sent
+                      Ready to Send
                     </h3>
-                    <p className="font-body text-sm mt-2 text-[#4A5560]">
-                      Thank you for reaching out. I&apos;ll respond as soon as possible.
+                    <p className="font-body text-sm mt-2 text-[#4A5560] max-w-sm">
+                      This static portfolio does not store form data. For direct inquiries, email{' '}
+                      <a
+                        href={`mailto:${personalInfo.email}`}
+                        className="text-[#3F808B] font-medium underline underline-offset-2"
+                      >
+                        {personalInfo.email}
+                      </a>
+                      .
                     </p>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
+                  <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                     <div className="grid sm:grid-cols-2 gap-5">
                       <div>
                         <Label htmlFor="contact-name" className="font-body text-sm font-medium mb-1.5 block text-[#283E4D]">
@@ -147,6 +191,10 @@ const ContactSection = () => {
                         <Input
                           id="contact-name"
                           name="name"
+                          type="text"
+                          autoComplete="name"
+                          maxLength={100}
+                          required
                           placeholder="Your full name"
                           value={formData.name}
                           onChange={handleChange}
@@ -161,6 +209,9 @@ const ContactSection = () => {
                           id="contact-email"
                           name="email"
                           type="email"
+                          autoComplete="email"
+                          maxLength={160}
+                          required
                           placeholder="you@example.com"
                           value={formData.email}
                           onChange={handleChange}
@@ -176,6 +227,8 @@ const ContactSection = () => {
                       <Textarea
                         id="contact-message"
                         name="message"
+                        maxLength={2000}
+                        required
                         placeholder="Share your thoughts, ideas, or inquiry..."
                         value={formData.message}
                         onChange={handleChange}
@@ -184,21 +237,26 @@ const ContactSection = () => {
                       />
                     </div>
 
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      id="contact-submit-btn"
-                      className="btn-teal w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl font-body text-sm font-medium disabled:opacity-60"
-                    >
-                      {loading ? (
-                        <span>Sending...</span>
-                      ) : (
-                        <>
-                          <Send size={15} />
-                          Send Message
-                        </>
-                      )}
-                    </button>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <button
+                        type="submit"
+                        disabled={loading}
+                        id="contact-submit-btn"
+                        className="btn-teal w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl font-body text-sm font-medium disabled:opacity-60"
+                      >
+                        {loading ? (
+                          <span>Validating...</span>
+                        ) : (
+                          <>
+                            <Send size={15} />
+                            Send Message
+                          </>
+                        )}
+                      </button>
+                      <p className="font-body text-xs text-[#6B7680]">
+                        No data is stored in browser storage.
+                      </p>
+                    </div>
                   </form>
                 )}
               </div>
