@@ -27,7 +27,7 @@ const AboutSection = () => {
                 <div className="mt-7 academic-card p-3 overflow-hidden">
                   <div className="rounded-[14px] overflow-hidden border border-[#E6DFD3]">
                     <img
-                      src={`${process.env.PUBLIC_URL}/images/about-seedlings.jpg`}
+                      src={`${import.meta.env.BASE_URL}images/about-seedlings.jpg`}
                       alt="Crop seedlings emerging from fertile soil"
                       className="w-full h-56 sm:h-60 object-cover"
                       loading="lazy"

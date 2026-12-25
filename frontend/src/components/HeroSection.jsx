@@ -218,7 +218,7 @@ const HeroSection = () => {
                   }}
                 >
                   <img
-                    src={`${process.env.PUBLIC_URL}/images/profile.png`}
+                    src={`${import.meta.env.BASE_URL}images/profile.png`}
                     alt="Vaibhav Singh"
                     className="w-full h-full object-cover object-top"
                   />
